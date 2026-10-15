@@ -448,6 +448,30 @@ body.home {
     fill: $text-dim;
 }
 
+// Dashes travelling along the main edges show the direction of the build. The overlay is a <use>
+// clone, so it styles the cloned paths only through inherited properties.
+.site-architecture__flow {
+    fill: none;
+    stroke: $tokyo-cyan;
+    stroke-width: 1.5;
+    stroke-dasharray: 4 12;
+    marker-end: none;
+    animation: site-architecture-flow 1s linear infinite;
+}
+
+// The offset moves by one dash period so the loop is seamless.
+@keyframes site-architecture-flow {
+    to {
+        stroke-dashoffset: -16;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .site-architecture__flow {
+        display: none;
+    }
+}
+
 // A halo in the page colour breaks the line under each label, so the text reads as sitting on the arrow.
 .site-architecture__labels {
     fill: $text-white;

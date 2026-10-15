@@ -12,7 +12,8 @@
     Sources on the left, what gets published on the right, and the tools that transform them as labels
     on the arrows. The same graph is drawn twice, landscape and portrait, since scaling one layout down
     to a phone makes the text unreadable; CSS shows exactly one, so the hidden copy is also out of the
-    accessibility tree.
+    accessibility tree. The flow overlay reuses the main edge paths through <use>, so each layout's
+    edges are declared once.
     #}
     <div class="site-architecture__diagram">
         <svg class="site-architecture__svg site-architecture__svg--wide" viewBox="0 0 720 244" role="group"
@@ -40,12 +41,16 @@
             </g>
 
             <g class="site-architecture__edges" marker-end="url(#architecture-arrow)">
-                <path d="M150,136 L180,136 L180,212 L568,212"></path>
-                <path d="M150,136 L568,136"></path>
-                <path d="M150,136 L180,136 L180,72 L368,72"></path>
-                <path d="M150,48 L368,48"></path>
-                <path d="M520,60 L568,60"></path>
+                <g id="architecture-edge-paths-wide">
+                    <path d="M150,136 L180,136 L180,212 L568,212"></path>
+                    <path d="M150,136 L568,136"></path>
+                    <path d="M150,136 L180,136 L180,72 L368,72"></path>
+                    <path d="M150,48 L368,48"></path>
+                    <path d="M520,60 L568,60"></path>
+                </g>
             </g>
+
+            <use class="site-architecture__flow" href="#architecture-edge-paths-wide"></use>
 
             <g class="site-architecture__edges site-architecture__edges--secondary"
                 marker-end="url(#architecture-arrow)">
@@ -112,12 +117,16 @@
             </defs>
 
             <g class="site-architecture__edges" marker-end="url(#architecture-arrow-tall)">
-                <path d="M55,48 L55,248"></path>
-                <path d="M175,48 L175,248"></path>
-                <path d="M195,48 L250,148"></path>
-                <path d="M320,48 L320,148"></path>
-                <path d="M325,198 L325,248"></path>
+                <g id="architecture-edge-paths-tall">
+                    <path d="M55,48 L55,248"></path>
+                    <path d="M175,48 L175,248"></path>
+                    <path d="M195,48 L250,148"></path>
+                    <path d="M320,48 L320,148"></path>
+                    <path d="M325,198 L325,248"></path>
+                </g>
             </g>
+
+            <use class="site-architecture__flow" href="#architecture-edge-paths-tall"></use>
 
             <g class="site-architecture__edges site-architecture__edges--secondary"
                 marker-end="url(#architecture-arrow-tall)">
