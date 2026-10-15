@@ -31,7 +31,7 @@ skills:
           ]
       - Julia: ["DataFrames.jl", "Plots.jl", "Makie.jl"]
       - Haskell: ["megaparsec"]
-      - Delphi: ["ICS", "Horse"]
+      - Delphi: ["VCL", "FireDAC", "Indy", "ICS", "Horse"]
   - Tools:
       - Databases: ["SQLite", "PostgreSQL", "DuckDB"]
       - Docker: []
