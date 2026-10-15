@@ -294,32 +294,22 @@ profile:
     My background is in **Statistical Computational Physics** with a focus on **Complex Systems**, **Stochastic Optimization** and **Random Matrix Theory**.
     My interests extend from **Data Science** to **Software Engineering** with projects in **Time Series Analysis**, **Reinforcement Learning** and **Full-Stack Development**.
 
-  # Skill name -> simple-icons slug (https://simpleicons.org). Unlisted names get no logo.
+  # Skill name -> simple-icons slug (https://simpleicons.org). Unlisted libraries use
+  # their language's logo; other unlisted names get no logo.
   badges:
     C: c
     C++: c++
-    C++17: c++
-    boost: c++
     Rust: rust
     tokio: tokio
-    rayon: rust
-    faer: rust
-    ndarray: rust
-    serde: rust
     Python: python
     Pandas: pandas
     NumPy: numpy
     SciPy: scipy
     scikit-learn: scikitlearn
-    matplotlib: python
     PyTorch: pytorch
     TensorFlow: tensorflow
     Julia: julia
-    DataFrames.jl: julia
-    Plots.jl: julia
-    Makie.jl: julia
     Haskell: haskell
-    megaparsec: haskell
     Delphi: delphi
     SQLite: sqlite
     PostgreSQL: postgresql

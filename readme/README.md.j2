@@ -2,14 +2,21 @@
 GitHub profile README (eliseuv/eliseuv), rendered from resume/content.yml by
 `nix run .#readme` and pushed by .github/workflows/profile-readme.yml.
 -#}
-{%- macro badge(name) -%}
+{#- `fallback` names the skill whose logo is used when `name` has none of its own. -#}
+{%- macro badge(name, fallback=none) -%}
+{%- set logo = profile.badges[name] if profile.badges[name] is defined else profile.badges[fallback] -%}
 {#- shields.io static badges treat `-` and `_` as separators; doubling escapes them. -#}
 ![{{ name }}](https://img.shields.io/badge/-{{ name|replace("-", "--")|replace("_", "__")|urlencode }}-000000?style=flat
-{%- if profile.badges[name] is defined %}&logo={{ profile.badges[name]|urlencode }}&logoColor=white{% endif %})
+{%- if logo is defined %}&logo={{ logo|urlencode }}&logoColor=white{% endif %})
 {%- endmacro -%}
 
 {%- macro badges(names) -%}
 {% for name in names %}{{ badge(name) }}{% if not loop.last %} {% endif %}{% endfor %}
+{%- endmacro -%}
+
+{#- Libraries are `[library, language]` pairs, so each falls back to its language's logo. -#}
+{%- macro library_badges(libraries) -%}
+{% for library, language in libraries %}{{ badge(library, language) }}{% if not loop.last %} {% endif %}{% endfor %}
 {%- endmacro -%}
 
 {%- macro repo_link(repo) -%}
@@ -38,12 +45,16 @@ https://github.com/{{ repo }}
 {%- for entry in skill_groups.programming -%}
 {%- for language, libs in entry|items -%}
 {%- set stack.languages = stack.languages + [language] -%}
-{%- set stack.libraries = stack.libraries + libs -%}
+{%- for library in libs -%}
+{%- set stack.libraries = stack.libraries + [[library, language]] -%}
+{%- endfor -%}
 {%- endfor -%}
 {%- endfor -%}
 {%- for project in projects -%}
 {%- for skill in project.skills -%}
-{%- set stack.libraries = stack.libraries + skill.libs|default([]) -%}
+{%- for library in skill.libs|default([]) -%}
+{%- set stack.libraries = stack.libraries + [[library, skill.name]] -%}
+{%- endfor -%}
 {%- endfor -%}
 {%- endfor -%}
 {#- A tool group with members (e.g. Databases) lists the members instead of itself. -#}
@@ -71,7 +82,7 @@ I am currently a **{{ current.role }}** at **[{{ current.name }}]({{ current.lin
 
 **Languages**: {{ badges(stack.languages) }}
 
-**Libraries**: {{ badges(stack.libraries|unique) }}
+**Libraries**: {{ library_badges(stack.libraries|unique) }}
 
 **Tools**: {{ badges(stack.tools) }}
 
