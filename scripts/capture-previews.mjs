@@ -200,6 +200,29 @@ async function capture(send, origin, name, simulation, outputDir) {
     console.log(`${name}: ${frames.length} frames, ${Math.round(region.width)}x${Math.round(region.height)} css px, ${kib(animation)}`);
 }
 
+// Reuse the rendered hero and source data for the social card; no duplicated copy.
+async function captureSocialPreview(send, origin, outputDir) {
+    const { targetId } = await send("Target.createTarget", { url: "about:blank" });
+    const { sessionId } = await send("Target.attachToTarget", { targetId, flatten: true });
+    await send("Emulation.setDeviceMetricsOverride", { width: 1200, height: 630, deviceScaleFactor: 1, mobile: false }, sessionId);
+    await send("Page.enable", {}, sessionId);
+    await send("Page.navigate", { url: origin + "/" }, sessionId);
+    await evaluate(send, sessionId, `new Promise(resolve => {
+        const ready = () => document.readyState === 'complete' ? resolve() : setTimeout(ready, 50);
+        ready();
+    })`);
+    await evaluate(send, sessionId, `(async () => {
+        const style = document.createElement('style');
+        style.textContent = 'html,body{overflow:hidden}body.home{margin:0;max-width:none;padding:0 60px}body>header,.skip-link,main>*:not(.home-hero),.home-actions,.home-social,figcaption{display:none!important}.home-hero{height:630px;box-sizing:border-box;padding:50px 0;grid-template-columns:1.4fr 1fr}.home-hero h1{font-size:48px}.home-hero__headline{font-size:26px}.home-hero__summary{font-size:20px}.home-hero__stack{font-size:18px}';
+        document.head.append(style);
+        await Promise.all([...document.querySelectorAll('.home-hero img')].map(image => image.decode()));
+        await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    })()`);
+    const { data } = await send("Page.captureScreenshot", { format: "png", captureBeyondViewport: false }, sessionId);
+    writeFileSync(join(outputDir, "..", "og.png"), Buffer.from(data, "base64"));
+    await send("Target.closeTarget", { targetId });
+}
+
 async function main() {
     const [outputDir, ...only] = process.argv.slice(2);
     if (!outputDir) throw new Error("usage: capture-previews.mjs <output dir> [name...]");
@@ -216,6 +239,7 @@ async function main() {
     const { send, close } = await connect(endpoint);
     try {
         for (const name of names) await capture(send, origin, name, SIMULATIONS[name], outputDir);
+        await captureSocialPreview(send, origin, outputDir);
     } finally {
         close();
         // The profile can only be removed once Chromium stops writing to it
