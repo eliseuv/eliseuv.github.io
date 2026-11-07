@@ -16,10 +16,199 @@
 
 <!-- Resume -->
 <div class="resume-container">
+    <section aria-labelledby="summary-heading"><h2 id="summary-heading">Summary</h2><p>{{ resume.homepage.hero.summary }}</p></section>
 
     <section>
+        <h2 id="experience">Experience</h2>
+
+        {% for exp in resume.experience %}
+        <details class="entry" id="entry-{{ exp.id }}">
+            <summary>
+                <div style="display: flex; gap: 0.8rem; align-items: flex-start;">
+                    {% if exp.logo and exp.degree_logo %}
+                    <div class="entry-logo" style="flex-shrink: 0; padding-top: 0.2rem; display: flex; gap: 0.4rem;">
+                        <div style="width: 4em; display: flex; justify-content: center; align-items: center;">
+                            {% if exp.link %}
+                            <a href="{{ exp.link }}" target="_blank" class="no-underline" style="display: flex;">
+                                {% endif %}
+                                <span class="icon-link" style="display: flex;">
+                                    <img src="{{ exp.logo }}" alt="{{ exp.name }} logo"
+                                        style="max-height: 2.8em; max-width: 100%; border-radius: 2px; object-fit: contain;">
+                                </span>
+                                {% if exp.link %}
+                            </a>
+                            {% endif %}
+                        </div>
+                        <div style="width: 3em; display: flex; justify-content: center; align-items: center;">
+                            {% if exp.degree_link %}
+                            <a href="{{ exp.degree_link }}" target="_blank" class="no-underline" style="display: flex;">
+                            {% endif %}
+                                <span class="icon-link" style="display: flex;">
+                                    <div class="degree-logo"
+                                        style="-webkit-mask-image: url('{% if exp.role == "Optical Engineering Internship" %}/svg/ket-psi.svg{% else %}{{ exp.degree_logo }}{% endif %}'); mask-image: url('{% if exp.role == "Optical Engineering Internship" %}/svg/ket-psi.svg{% else %}{{ exp.degree_logo }}{% endif %}');"
+                                        alt="{{ exp.role }} logo"></div>
+                                </span>
+                            {% if exp.degree_link %}
+                            </a>
+                            {% endif %}
+                        </div>
+                    </div>
+                    {% elif exp.logo %}
+                    <div class="entry-logo" style="flex-shrink: 0; padding-top: 0.2rem;">
+                        {% if exp.link %}
+                        <a href="{{ exp.link }}" target="_blank" class="no-underline" style="display: inline-block;">
+                            {% endif %}
+                            <span class="icon-link">
+                                <img src="{{ exp.logo }}" alt="{{ exp.name }} logo"
+                                    style="height: 3.3em; width: auto; border-radius: 2px; vertical-align: middle;">
+                            </span>
+                            {% if exp.link %}
+                        </a>
+                        {% endif %}
+                    </div>
+                    {% endif %}
+                    <div style="flex: 1; min-width: 0;">
+                        <div class="entry-header">
+                            <h3>
+                                <span class="entry-title">{{ exp.role }}</span>
+                            </h3>
+                            <span class="entry-date">[{{ exp.date }}]</span>
+                        </div>
+                        <div class="entry-subheader">
+                            <span>{{ exp.name }}</span>
+                            <span class="entry-location">{{ exp.location }}</span>
+                        </div>
+                    </div>
+                </div>
+            </summary>
+
+            <ul>
+                {% for item in exp.points %}
+                <li>{{ item }}</li>
+                {% endfor %}
+            </ul>
+            {{ links::entry_related(entry=exp, resume=resume, simulations=simulations) }}
+        </details>
+        {% endfor %}
+    </section>
+
+    <section id="projects">
+        <h2>Selected Projects</h2>
+
+        {% for proj in resume.projects %}
+        <details class="entry" id="project-{{ proj.repo | split(pat="/") | last }}">
+            <summary>
+                <div class="entry-header">
+                    <h3>
+                        <a href="https://github.com/{{ proj.repo }}" target="_blank" class="no-underline">
+                            <span class="icon-link" style="margin-right: 0.5rem;">
+                                {% include "icons/github.html" %}
+                            </span>
+                        </a>
+                        <span class="entry-title">{{ proj.name }}</span>
+                        <span class="project-stack">
+                            {% for skill in proj.skills %}{{ skill.name }}{% if skill.libs %} ({{ skill.libs | join(sep=", ") }}){% endif %}{% if not loop.last %} | {% endif %}{% endfor %}
+                        </span>
+                    </h3>
+                </div>
+            </summary>
+
+            <ul>
+                {% for item in proj.points %}
+                <li>{{ item }}</li>
+                {% endfor %}
+            </ul>
+            {{ links::project_related(project=proj, resume=resume, simulations=simulations) }}
+        </details>
+        {% endfor %}
+    </section>
+
+    <section>
+        <h2 id="education">Education</h2>
+
+        {% for edu in resume.education %}
+        <details class="entry" id="entry-{{ edu.id }}">
+            <summary>
+                <div style="display: flex; gap: 0.8rem; align-items: flex-start;">
+                    {% if edu.logo and edu.degree_logo %}
+                    <div class="entry-logo" style="flex-shrink: 0; padding-top: 0.2rem; display: flex; gap: 0.4rem;">
+                        <div style="width: 4em; display: flex; justify-content: center; align-items: center;">
+                            {% if edu.link %}
+                            <a href="{{ edu.link }}" target="_blank" class="no-underline" style="display: flex;">
+                                {% endif %}
+                                <span class="icon-link" style="display: flex;">
+                                    <img src="{{ edu.logo }}" alt="{{ edu.name }} logo"
+                                        style="max-height: 2.8em; max-width: 100%; border-radius: 2px; object-fit: contain;">
+                                </span>
+                                {% if edu.link %}
+                            </a>
+                            {% endif %}
+                        </div>
+                        <div style="width: 3em; display: flex; justify-content: center; align-items: center;">
+                            {% if edu.degree_link %}
+                            <a href="{{ edu.degree_link }}" target="_blank" class="no-underline" style="display: flex;">
+                            {% endif %}
+                                <span class="icon-link" style="display: flex;">
+                                    <div class="degree-logo"
+                                        style="-webkit-mask-image: url('{% if edu.degree == "Diplôme d\'Ingénieur" %}/svg/laser.svg{% else %}{{ edu.degree_logo }}{% endif %}'); mask-image: url('{% if edu.degree == "Diplôme d\'Ingénieur" %}/svg/laser.svg{% else %}{{ edu.degree_logo }}{% endif %}');"
+                                        alt="{{ edu.degree }} logo"></div>
+                                </span>
+                            {% if edu.degree_link %}
+                            </a>
+                            {% endif %}
+                        </div>
+                    </div>
+                    {% endif %}
+                    <div style="flex: 1; min-width: 0;">
+                        <div class="entry-header">
+                            <h3><span class="entry-title">{{ edu.degree }}</span></h3>
+                            <span class="entry-date">[{{ edu.date }}]</span>
+                        </div>
+                        <div class="entry-subheader">
+                            <span>{{ edu.name }}</span>
+                            <span class="entry-location">{{ edu.location }}</span>
+                        </div>
+                    </div>
+                </div>
+            </summary>
+
+            <ul>
+                {% for item in edu.points %}
+                <li>{{ item }}</li>
+                {% endfor %}
+            </ul>
+            {{ links::entry_related(entry=edu, resume=resume, simulations=simulations) }}
+        </details>
+        {% endfor %}
+    </section>
+
+    <section>
+        <h2 id="research">Research / Publications</h2>
+
+        {% for pub in resume.publications %}
+        <div class="publication" id="pub-{{ pub.doi | slugify }}">
+            <div class="entry-header">
+                <h3>
+                    <a href="https://doi.org/{{ pub.doi }}" target="_blank">
+                        <span class="icon-link">
+                            {% include "icons/paper.html" %}
+                        </span>
+                        {{ pub.title }}
+                    </a>
+                </h3>
+                <span class="entry-date">[{{ pub.year }}]</span>
+            </div>
+            <div class="authors">{{ pub.authors | join(sep=", ") }}</div>
+            <div class="journal">
+                {{ pub.journal }}
+            </div>
+            {{ links::publication_related(publication=pub, resume=resume, simulations=simulations) }}
+        </div>
+        {% endfor %}
+    </section>
+    <section>
         <h2 class="skills-heading">
-            Skills
+            Technical Skills & Languages
             <button type="button" class="skill-map-toggle" aria-label="Toggle skill map"></button>
         </h2>
         {# Clicking a skill chip expands its row into the skill map, which links each skill to its work #}
@@ -121,193 +310,5 @@
         </script>
     </section>
 
-    <section>
-        <h2>Experience</h2>
-
-        {% for exp in resume.experience %}
-        <details class="entry" id="entry-{{ exp.id }}">
-            <summary>
-                <div style="display: flex; gap: 0.8rem; align-items: flex-start;">
-                    {% if exp.logo and exp.degree_logo %}
-                    <div class="entry-logo" style="flex-shrink: 0; padding-top: 0.2rem; display: flex; gap: 0.4rem;">
-                        <div style="width: 4em; display: flex; justify-content: center; align-items: center;">
-                            {% if exp.link %}
-                            <a href="{{ exp.link }}" target="_blank" class="no-underline" style="display: flex;">
-                                {% endif %}
-                                <span class="icon-link" style="display: flex;">
-                                    <img src="{{ exp.logo }}" alt="{{ exp.name }} logo"
-                                        style="max-height: 2.8em; max-width: 100%; border-radius: 2px; object-fit: contain;">
-                                </span>
-                                {% if exp.link %}
-                            </a>
-                            {% endif %}
-                        </div>
-                        <div style="width: 3em; display: flex; justify-content: center; align-items: center;">
-                            {% if exp.degree_link %}
-                            <a href="{{ exp.degree_link }}" target="_blank" class="no-underline" style="display: flex;">
-                            {% endif %}
-                                <span class="icon-link" style="display: flex;">
-                                    <div class="degree-logo"
-                                        style="-webkit-mask-image: url('{% if exp.role == "Optical Engineering Internship" %}/svg/ket-psi.svg{% else %}{{ exp.degree_logo }}{% endif %}'); mask-image: url('{% if exp.role == "Optical Engineering Internship" %}/svg/ket-psi.svg{% else %}{{ exp.degree_logo }}{% endif %}');"
-                                        alt="{{ exp.role }} logo"></div>
-                                </span>
-                            {% if exp.degree_link %}
-                            </a>
-                            {% endif %}
-                        </div>
-                    </div>
-                    {% elif exp.logo %}
-                    <div class="entry-logo" style="flex-shrink: 0; padding-top: 0.2rem;">
-                        {% if exp.link %}
-                        <a href="{{ exp.link }}" target="_blank" class="no-underline" style="display: inline-block;">
-                            {% endif %}
-                            <span class="icon-link">
-                                <img src="{{ exp.logo }}" alt="{{ exp.name }} logo"
-                                    style="height: 3.3em; width: auto; border-radius: 2px; vertical-align: middle;">
-                            </span>
-                            {% if exp.link %}
-                        </a>
-                        {% endif %}
-                    </div>
-                    {% endif %}
-                    <div style="flex: 1; min-width: 0;">
-                        <div class="entry-header">
-                            <h3>
-                                <span class="entry-title">{{ exp.role }}</span>
-                            </h3>
-                            <span class="entry-date">[{{ exp.date }}]</span>
-                        </div>
-                        <div class="entry-subheader">
-                            <span>{{ exp.name }}</span>
-                            <span class="entry-location">{{ exp.location }}</span>
-                        </div>
-                    </div>
-                </div>
-            </summary>
-
-            <ul>
-                {% for item in exp.points %}
-                <li>{{ item }}</li>
-                {% endfor %}
-            </ul>
-            {{ links::entry_related(entry=exp, resume=resume, simulations=simulations) }}
-        </details>
-        {% endfor %}
-    </section>
-
-    <section>
-        <h2>Education</h2>
-
-        {% for edu in resume.education %}
-        <details class="entry" id="entry-{{ edu.id }}">
-            <summary>
-                <div style="display: flex; gap: 0.8rem; align-items: flex-start;">
-                    {% if edu.logo and edu.degree_logo %}
-                    <div class="entry-logo" style="flex-shrink: 0; padding-top: 0.2rem; display: flex; gap: 0.4rem;">
-                        <div style="width: 4em; display: flex; justify-content: center; align-items: center;">
-                            {% if edu.link %}
-                            <a href="{{ edu.link }}" target="_blank" class="no-underline" style="display: flex;">
-                                {% endif %}
-                                <span class="icon-link" style="display: flex;">
-                                    <img src="{{ edu.logo }}" alt="{{ edu.name }} logo"
-                                        style="max-height: 2.8em; max-width: 100%; border-radius: 2px; object-fit: contain;">
-                                </span>
-                                {% if edu.link %}
-                            </a>
-                            {% endif %}
-                        </div>
-                        <div style="width: 3em; display: flex; justify-content: center; align-items: center;">
-                            {% if edu.degree_link %}
-                            <a href="{{ edu.degree_link }}" target="_blank" class="no-underline" style="display: flex;">
-                            {% endif %}
-                                <span class="icon-link" style="display: flex;">
-                                    <div class="degree-logo"
-                                        style="-webkit-mask-image: url('{% if edu.degree == "Diplôme d\'Ingénieur" %}/svg/laser.svg{% else %}{{ edu.degree_logo }}{% endif %}'); mask-image: url('{% if edu.degree == "Diplôme d\'Ingénieur" %}/svg/laser.svg{% else %}{{ edu.degree_logo }}{% endif %}');"
-                                        alt="{{ edu.degree }} logo"></div>
-                                </span>
-                            {% if edu.degree_link %}
-                            </a>
-                            {% endif %}
-                        </div>
-                    </div>
-                    {% endif %}
-                    <div style="flex: 1; min-width: 0;">
-                        <div class="entry-header">
-                            <h3><span class="entry-title">{{ edu.degree }}</span></h3>
-                            <span class="entry-date">[{{ edu.date }}]</span>
-                        </div>
-                        <div class="entry-subheader">
-                            <span>{{ edu.name }}</span>
-                            <span class="entry-location">{{ edu.location }}</span>
-                        </div>
-                    </div>
-                </div>
-            </summary>
-
-            <ul>
-                {% for item in edu.points %}
-                <li>{{ item }}</li>
-                {% endfor %}
-            </ul>
-            {{ links::entry_related(entry=edu, resume=resume, simulations=simulations) }}
-        </details>
-        {% endfor %}
-    </section>
-
-    <section id="projects">
-        <h2>Projects</h2>
-
-        {% for proj in resume.projects %}
-        <details class="entry" id="project-{{ proj.repo | split(pat="/") | last }}">
-            <summary>
-                <div class="entry-header">
-                    <h3>
-                        <a href="https://github.com/{{ proj.repo }}" target="_blank" class="no-underline">
-                            <span class="icon-link" style="margin-right: 0.5rem;">
-                                {% include "icons/github.html" %}
-                            </span>
-                        </a>
-                        <span class="entry-title">{{ proj.name }}</span>
-                        <span class="project-stack">
-                            {% for skill in proj.skills %}{{ skill.name }}{% if skill.libs %} ({{ skill.libs | join(sep=", ") }}){% endif %}{% if not loop.last %} | {% endif %}{% endfor %}
-                        </span>
-                    </h3>
-                </div>
-            </summary>
-
-            <ul>
-                {% for item in proj.points %}
-                <li>{{ item }}</li>
-                {% endfor %}
-            </ul>
-            {{ links::project_related(project=proj, resume=resume, simulations=simulations) }}
-        </details>
-        {% endfor %}
-    </section>
-
-    <section>
-        <h2>Publications</h2>
-
-        {% for pub in resume.publications %}
-        <div class="publication" id="pub-{{ pub.doi | slugify }}">
-            <div class="entry-header">
-                <h3>
-                    <a href="https://doi.org/{{ pub.doi }}" target="_blank">
-                        <span class="icon-link">
-                            {% include "icons/paper.html" %}
-                        </span>
-                        {{ pub.title }}
-                    </a>
-                </h3>
-                <span class="entry-date">[{{ pub.year }}]</span>
-            </div>
-            <div class="authors">{{ pub.authors | join(sep=", ") }}</div>
-            <div class="journal">
-                {{ pub.journal }}
-            </div>
-            {{ links::publication_related(publication=pub, resume=resume, simulations=simulations) }}
-        </div>
-        {% endfor %}
-    </section>
 </div>
 {% endblock content %}
