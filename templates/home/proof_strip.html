@@ -1,0 +1,5 @@
+<section class="home-proof" aria-label="Professional highlights">
+    {% for item in resume.homepage.proof %}
+    <div><p class="home-proof__label">{% if item.publication_count | default(value=false) %}{{ resume.publications | length }} {% endif %}{{ item.label }}</p><p>{{ item.detail }}</p></div>
+    {% endfor %}
+</section>

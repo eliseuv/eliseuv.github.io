@@ -1,21 +1,19 @@
-{% set programming = [] %}
-{% for group in resume.skills %}{% for category, items in group %}{% if category == "Programming" %}{% set_global programming = items %}{% endif %}{% endfor %}{% endfor %}
 <section class="home-hero" aria-labelledby="home-name">
-    <h1 id="home-name" class="glitch-text">{{ resume.personal.name }}</h1>
-    <p class="home-hero__headline">{{ resume.personal.keywords | join(sep=" & ") }}</p>
-    <p class="home-hero__summary">
-        I build high-performance backend systems and scientific software, with a background spanning
-        production engineering, numerical simulation, and computational physics.
-    </p>
-    <div class="home-hero__stack related">
-        {% for item in programming %}{% for label, libs in item %}{{ links::skill_chip(name=label, resume=resume) }}{% endfor %}{% endfor %}
+    <div class="home-hero__copy">
+        <h1 id="home-name">{{ resume.personal.name }}</h1>
+        <p class="home-hero__headline">{{ resume.homepage.hero.title }}</p>
+        <p class="home-hero__summary">{{ resume.homepage.hero.summary }}</p>
+        <div class="home-actions">
+            <a href="#featured-work" class="home-btn home-btn--primary">View my work</a>
+            <a href="/resume/" class="home-btn">Résumé</a>
+        </div>
+        {% include "home/social_links.html" %}
+        <p class="home-hero__stack">{{ resume.homepage.hero.stack | join(sep=" · ") }}</p>
     </div>
-
-    <div class="home-actions">
-        <a href="#work" class="home-btn home-btn--primary">Featured work</a>
-        <a href="/resume/" class="home-btn">Resume</a>
-    </div>
-
-    {% set email_placement = "inline" %}
-    {% include "partials/contact_info.html" %}
+    <figure class="home-hero__visual">
+        {% set hero_image = resize_image(path="img/home/spectral_criticality.webp", width=600, op="fit_width", format="webp", quality=80) %}
+        <img src="{{ hero_image.url }}" width="{{ hero_image.width }}" height="{{ hero_image.height }}"
+            alt="Spectral-density plots and temperature scans from my criticality research simulation." fetchpriority="high" decoding="async">
+        <figcaption>From my research → <a href="/simulations/spectral-criticality/">explore criticality</a></figcaption>
+    </figure>
 </section>
