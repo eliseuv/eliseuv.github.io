@@ -6,9 +6,9 @@ default:
 
 # --- Development ---------------------------------------------------------
 
-# Serve the Zola site locally with live reload.
-dev:
-    zola serve
+# Serve on the local network with live reload; override the host when needed.
+dev host="192.168.0.62":
+    zola serve --interface 0.0.0.0 --base-url "http://{{host}}" --extra-watch-path resume
 
 # Validate internal/external links and structure without building output.
 check:
