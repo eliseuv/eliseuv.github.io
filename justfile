@@ -14,6 +14,10 @@ dev host="192.168.0.62":
 check:
     zola check
 
+# Verify the generated homepage assets, local CTAs, anchors, and metadata.
+check-homepage:
+    python3 scripts/check-homepage.py public
+
 # --- Building -------------------------------------------------------------
 
 # Build everything: WASM simulations, resume PDF, then the Zola site.

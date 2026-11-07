@@ -133,6 +133,7 @@
           set -euo pipefail
           echo ">> Building Zola Site..."
           ${pkgs.zola}/bin/zola build
+          ${pkgs.python3}/bin/python3 scripts/check-homepage.py public
         '';
 
         # Deploy the built site to Cloudflare Pages via direct upload.
