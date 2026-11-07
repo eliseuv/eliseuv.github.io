@@ -1,0 +1,6 @@
+<section id="focus" class="home-section" aria-labelledby="focus-heading">
+    <header class="home-section__header"><h2 id="focus-heading">Engineering Focus</h2></header>
+    <div class="focus-grid">{% for focus in resume.focus %}
+        <div class="focus-column"><h3>{{ focus.area }}</h3><p>{{ focus.description }}</p><p class="focus-column__stack">{{ focus.items | join(sep=" · ") }}</p></div>
+    {% endfor %}</div>
+</section>

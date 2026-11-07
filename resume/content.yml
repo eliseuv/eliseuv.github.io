@@ -335,16 +335,17 @@ publications:
     journal: "Physica A: Statistical Mechanics and its Applications"
     authors: ["R. da Silva", "E. Venites Filho", "A. Alves"]
 
-# Landing page Engineering Focus grid (templates/home/profile.html). Not read by the
-# resume or the README. Items name a Programming/Tools skill or a Topic from `skills`;
-# anything else fails the build.
+# Capability groups for the homepage; the complete inventory stays under `skills`.
 focus:
   - area: Backend & Systems
-    items: [Rust, C++, Delphi, Concurrency, Networks]
+    description: Low-latency services, concurrency, networking, and data systems.
+    items: [Rust, C++, Delphi, Tokio, PostgreSQL]
   - area: Scientific Computing
-    items: [Python, Julia, Rust, Optimization, Time-series analysis]
+    description: Numerical simulation, time-series analysis, and stochastic optimization.
+    items: [Python, Julia, Rust, Numerical methods]
   - area: Infrastructure & Delivery
-    items: [Nix, Docker, CI/CD]
+    description: Reproducible environments and automated delivery across cloud infrastructure.
+    items: [Nix, Docker, GitHub Actions, GitLab CI, AWS, Azure, Cloudflare]
 
 homepage:
   hero:
