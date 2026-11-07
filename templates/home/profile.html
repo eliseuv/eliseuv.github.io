@@ -1,55 +1,13 @@
-{% set topics = [] %}
-{% for group in resume.skills %}{% for category, items in group %}{% if category == "Topics" %}{% set_global topics = items %}{% endif %}{% endfor %}{% endfor %}
-{% set current_jobs = [] %}
-{% for entry in resume.experience %}{% if entry.date is ending_with("Present") %}{% set_global current_jobs = current_jobs | concat(with=entry) %}{% endif %}{% endfor %}
-{% set formation = resume.experience | filter(attribute="id", value="phd") | first %}
-{% set simulations_section = get_section(path="simulations/_index.md") %}
-{% set projects = [
-    get_page(path="simulations/spectral_criticality.md"),
-    get_page(path="simulations/chiarella.md"),
-    get_page(path="simulations/tsp_annealing.md"),
-] %}
-<section class="home-section home-profile" aria-labelledby="profile-heading">
-    <header class="home-section__header">
-        <h2 id="profile-heading">From computational research to production systems</h2>
-    </header>
-
-    {# Each card reads top to bottom: title (linking to the resume entry, or the simulations) with name, then the entry's lead point #}
+<section id="experience" class="home-section" aria-labelledby="profile-heading">
+    <header class="home-section__header"><h2 id="profile-heading">From Computational Research to Production Systems</h2></header>
     <div class="profile-grid">
-        {% for entry in current_jobs | concat(with=formation) %}
+        {% for entry in resume.experience %}{% if entry.homepage %}
         <article class="profile-card">
-            <header class="profile-card__header">
-                <h3><a href="/resume/#entry-{{ entry.id }}">{{ entry.role }}</a></h3>
-                <p class="profile-card__name">{{ entry.name }}</p>
-            </header>
-            <p class="profile-card__description">{{ entry.points | first }}</p>
+            <h3>{{ entry.homepage.title }}</h3>
+            {% for paragraph in entry.homepage.paragraphs %}<p>{{ paragraph }}</p>{% endfor %}
+            {% if entry.id == "phd" %}<p>{{ resume.publications | length }} peer-reviewed publications spanning phase transitions, random matrices, complex systems, and stochastic optimization.</p>{% endif %}
+            <a class="home-more" href="{{ entry.homepage.href }}">{{ entry.homepage.cta }} →</a>
         </article>
-        {% endfor %}
-
-        <article class="profile-card">
-            <header class="profile-card__header">
-                <h3><a href="{{ simulations_section.path | safe }}">Projects</a></h3>
-                <p class="profile-card__name">Interactive simulations</p>
-            </header>
-            <ul class="profile-card__list">
-                {% for project in projects %}
-                <li><a href="{{ project.path | safe }}">{{ project.title }}</a></li>
-                {% endfor %}
-            </ul>
-        </article>
-    </div>
-
-    <h3 class="home-profile__subheading">Engineering Focus</h3>
-    <div class="focus-grid">
-        {% for focus in resume.focus %}
-        <div class="focus-column">
-            <h4>{{ focus.area }}</h4>
-            <div class="related">
-                {% for name in focus.items %}
-                {% if name in topics %}{{ links::topic_chip(name=name, resume=resume) }}{% else %}{{ links::skill_chip(name=name, resume=resume) }}{% endif %}
-                {% endfor %}
-            </div>
-        </div>
-        {% endfor %}
+        {% endif %}{% endfor %}
     </div>
 </section>
