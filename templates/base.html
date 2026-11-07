@@ -33,10 +33,7 @@
 <body class="{% block body_class %}{% endblock body_class %}">
 
 
-    <div id="transition-overlay" class="active">
-    </div>
-    {# Only the script below ever lifts the overlay, which would otherwise block every click #}
-    <noscript><style>#transition-overlay { display: none; }</style></noscript>
+    <a class="skip-link" href="#main-content">Skip to content</a>
 
     <header>
         {# Notes stays out of the nav until the blog has real content #}
@@ -52,54 +49,17 @@
         <hr>
     </header>
 
-    <main>
+    <main id="main-content" tabindex="-1">
 
         {% block content %}{% endblock content %}
 
     </main>
 
     <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const overlay = document.getElementById('transition-overlay');
-
-            // Reveal page on load
-            setTimeout(() => {
-                overlay.classList.remove('active');
-                overlay.classList.add('hidden');
-                document.querySelector('main').classList.add('content-enter');
-            }, 50); // Start fade out almost immediately
-
-            // Handle internal links
-            document.querySelectorAll('a').forEach(link => {
-                link.addEventListener('click', (e) => {
-                    const href = link.getAttribute('href');
-
-                    // Filter out external links, anchors, or new tabs
-                    if (!href || href.startsWith('#') || link.target === '_blank' || href.startsWith('http') && !href.includes(window.location.hostname)) {
-                        return;
-                    }
-
-                    // Same-page anchors like "/resume/#entry-phd" only change the hash, so the
-                    // overlay would never be hidden by a new page load
-                    if (link.hash && link.pathname === window.location.pathname) {
-                        return;
-                    }
-
-                    e.preventDefault();
-                    overlay.classList.remove('hidden');
-                    overlay.classList.add('active');
-
-                    // Navigate immediately
-                    setTimeout(() => {
-                        window.location.href = href;
-                    }, 0);
-                });
-            });
-        });
-
         // Resume entries and the skill map are collapsed, which :target does not undo
         function revealHashTarget() {
-            const id = decodeURIComponent(window.location.hash.slice(1));
+            let id;
+            try { id = decodeURIComponent(window.location.hash.slice(1)); } catch { return; }
             const target = id && document.getElementById(id);
             if (!target) return;
 
@@ -117,14 +77,6 @@
         document.addEventListener('DOMContentLoaded', revealHashTarget);
         window.addEventListener('hashchange', revealHashTarget);
 
-        // Ensure overlay is hidden when navigating back
-        window.addEventListener('pageshow', (event) => {
-            if (event.persisted) {
-                const overlay = document.getElementById('transition-overlay');
-                overlay.classList.remove('active');
-                overlay.classList.add('hidden');
-            }
-        });
     </script>
 </body>
 
