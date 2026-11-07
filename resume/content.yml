@@ -47,6 +47,13 @@ experience:
   - id: nelogica
     role: Software Engineer
     name: Nelogica
+    homepage:
+      title: Software Engineer — Nelogica
+      paragraphs:
+        - Building low-latency backend services for financial software used by thousands of daily users, including mission-critical systems across cloud and colocated infrastructure.
+        - Automating internal workflows and shipping production systems through GitLab CI across AWS, Azure, and Equinix.
+      cta: Full experience
+      href: /resume/#experience
     team: Automation Tools
     logo: /svg/nelogica.svg
     link: https://www.nelogica.com.br/
@@ -61,6 +68,12 @@ experience:
       - Deploy and operate services across AWS, Azure, and Equinix infrastructure, using GitLab CI pipelines within an Agile/Scrum team workflow
 
   - id: phd
+    homepage:
+      title: Ph.D. Computational Statistical Physics
+      paragraphs:
+        - Built high-performance Rust simulations and Julia analysis pipelines to study critical phenomena using random-matrix methods.
+      cta: Research & publications
+      href: /resume/#research
     role: Ph.D. in Computational Statistical Physics
     name: Universidade Federal do Rio Grande do Sul
     logo: /svg/ufrgs.svg
@@ -161,6 +174,22 @@ education:
 projects:
   - name: tsp-sa
     repo: eliseuv/tsp-sa
+    homepage:
+      featured: true
+      rank: 3
+      size: standard
+      title: High-Performance Stochastic Optimization
+      summary: Reusable simulated-annealing software developed during my M.Sc., applied to NP-hard Traveling Salesman Problem instances and generalized annealing methods. A modular C++ core supports automated analysis in Python.
+      tags: [C++, Python, Algorithms]
+      image: img/home/tsp_annealing.webp
+      image_alt: Optimized traveling salesman tour with plots of cost, temperature, and move acceptance during simulated annealing.
+      links:
+        - label: Explore simulation
+          href: /simulations/tsp-annealing/
+        - label: Source
+          href: https://github.com/eliseuv/tsp-sa
+        - label: Publication
+          href: https://doi.org/10.1016/j.physa.2021.126067
     context: msc
     skills:
       - name: C++
@@ -173,6 +202,22 @@ projects:
 
   - name: artificial-systems
     repo: eliseuv/artificial-systems
+    homepage:
+      featured: true
+      rank: 1
+      size: large
+      title: Spectral Signatures of Criticality
+      summary: Detecting phase transitions from the spectral properties of short time-series correlation matrices, using the same Rust computational code developed for my Ph.D. research.
+      tags: [Rust, WebAssembly, Random Matrix Theory]
+      image: img/home/spectral_criticality.webp
+      image_alt: Eigenvalue distribution and spectral-moment scans from the interactive criticality simulation, comparing correlation matrices across a phase transition.
+      links:
+        - label: Live simulation
+          href: /simulations/spectral-criticality/
+        - label: Research
+          href: https://doi.org/10.3390/e26050395
+        - label: Source
+          href: https://github.com/eliseuv/eliseuv.github.io/tree/main/simulations/spectral_criticality
     context: phd
     skills:
       - name: Rust
@@ -204,6 +249,20 @@ projects:
 
   - name: sternhalma-server
     repo: eliseuv/sternhalma-server
+    homepage:
+      featured: true
+      rank: 2
+      size: standard
+      title: Sternhalma — Multiplayer Systems & AI
+      summary: Multiplayer game platform combining an asynchronous Rust server with WebSocket networking and an AlphaZero-inspired self-play agent in development. Actor-style tasks separate game logic from connection handling.
+      tags: [Rust, Tokio, WebSockets, Python, PyTorch]
+      image: img/home/sternhalma.webp
+      image_alt: Sternhalma web client showing orange and purple pieces on its hexagonal Chinese Checkers board.
+      links:
+        - label: Server
+          href: https://github.com/eliseuv/sternhalma-server
+        - label: Agent (WIP)
+          href: https://github.com/eliseuv/sternhalma-agent
     skills:
       - name: Rust
         libs: ["tokio"]
@@ -245,7 +304,9 @@ publications:
         "J. R. Drugowich de Felício",
       ]
 
-  - doi: 10.3390/e26050395
+  - homepage:
+      featured: true
+    doi: 10.3390/e26050395
     context: phd
     year: 2024
     title: "A Spectral Investigation of Criticality and Crossover Effects in Two and Three Dimensions: Short Timescales with Small Systems in Minute Random Matrices"
@@ -284,6 +345,30 @@ focus:
     items: [Python, Julia, Rust, Optimization, Time-series analysis]
   - area: Infrastructure & Delivery
     items: [Nix, Docker, CI/CD]
+
+homepage:
+  hero:
+    title: Software Engineer & Computational Scientist
+    summary: I build high-performance backend systems and scientific software, with a background spanning production engineering, numerical computing, and computational physics.
+    stack: [Rust, C++, Python, Julia]
+  proof:
+    - label: Software Engineer @ Nelogica
+      detail: Production backend systems
+    - label: Ph.D. Computational Physics
+      detail: UFRGS
+    - label: peer-reviewed publications
+      detail: Complex systems & stochastic optimization
+      publication_count: true
+    - label: Rust · C++ · Python · Julia
+      detail: Systems + scientific computing
+  research_flow: [Published research, Rust research crate, WebAssembly, Interactive browser demo]
+  architecture:
+    - title: Shared content
+      steps: [resume/content.yml, Zola → Website, Typst → Résumé PDF, minijinja → GitHub README]
+    - title: Simulation toolchain
+      steps: [Rust → wasm32, wasm-bindgen, wasm-opt, Browser]
+    - title: Reproducible delivery
+      steps: [Nix, GitHub Actions, Cloudflare Pages]
 
 # GitHub profile README (readme/README.md.j2). Not read by the resume or the site.
 # Featured projects that exist under `projects` are matched by `repo` and take their
