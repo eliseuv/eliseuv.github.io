@@ -60,7 +60,9 @@ skills, projects and publications. Every consumer reads it directly:
   `yaml()` and typesets the PDF that the site serves.
 - **Website**: the Zola templates read it through `load_data`. This covers the
   landing page, the full resume at `/resume/`, the project lists and the
-  simulation pages. The landing page's own copy is written in its templates
+  simulation pages. Homepage hero copy, proof points, capability groups, and flows
+  live under `homepage` and `focus`; projects, experience, and selected publications
+  carry their own `homepage` metadata. Presentation lives in the templates
   ([`templates/home/`](templates/home)); names, roles, projects, publications
   and simulations are looked up by id.
 - **GitHub profile README**: [`readme/README.md.j2`](readme/README.md.j2) renders
@@ -148,3 +150,20 @@ just dev         # zola serve with live reload
 just build       # full build: simulations, resume, site
 just --list      # everything else (watch-resume, fmt, clippy, deploy, ...)
 ```
+
+## Homepage maintenance
+
+The homepage renders exactly three projects, ordered by `projects[].homepage.rank`.
+Each needs a unique rank, summary, image, useful alt text, and at least one CTA.
+Zola fails for incomplete metadata; `scripts/check-homepage.py public` additionally
+checks generated local CTA targets, anchors, images, structured data, and metadata.
+The Nix Zola build runs this check automatically; after a plain `zola build`, run
+`just check-homepage`.
+
+Simulation stills are captured from the real browser demos by
+`scripts/capture-previews.mjs` (`nix run .#previews`). The capture also refreshes
+`static/img/og.png` from the homepage hero at 1200×630. Project card variants are
+resized to WebP by Zola; no simulation runtime or animated preview loads on home.
+`static/img/home/sternhalma.webp` is a board crop of the real web client's
+`screenshots/game.png` from the sibling Sternhalma checkout (the same screenshot
+shown in the sternhalma-web README).
