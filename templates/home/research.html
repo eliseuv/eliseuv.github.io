@@ -1,0 +1,14 @@
+<section id="research" class="home-section" aria-labelledby="research-heading">
+    <header class="home-section__header"><h2 id="research-heading">Research</h2><p>{{ resume.publications | length }} peer-reviewed publications</p></header>
+    {% for publication in resume.publications %}{% if publication.homepage and publication.homepage.featured %}
+    <article class="research-paper">
+        <p class="featured-card__stack">{{ publication.journal }} · {{ publication.year }} · First author</p>
+        <h3><a href="https://doi.org/{{ publication.doi }}">{{ publication.title }}</a></h3>
+        <p>{{ publication.authors | join(sep=", ") }}</p>
+    </article>
+    {% endif %}{% endfor %}
+    <ol class="home-flow" aria-label="From research to interactive software">
+        {% for step in resume.homepage.research_flow %}<li>{{ step }}</li>{% endfor %}
+    </ol>
+    <div class="home-actions"><a class="home-more" href="/resume/#research">View publications →</a><a class="home-more" href="/simulations/spectral-criticality/">Explore the browser demo →</a></div>
+</section>
