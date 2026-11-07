@@ -1,0 +1,20 @@
+<article class="featured-card{% if card.size == 'large' %} featured-card--flagship{% endif %}">
+    <div class="featured-card__media">
+        {% set small = resize_image(path=card.image, width=520, op="fit_width", format="webp", quality=80) %}
+        {% set large = resize_image(path=card.image, width=1050, op="fit_width", format="webp", quality=80) %}
+        <img src="{{ small.url }}" srcset="{{ small.url }} 520w, {{ large.url }} 1050w"
+            sizes="(min-width: 900px) 520px, (min-width: 600px) 50vw, 100vw"
+            width="{{ large.width }}" height="{{ large.height }}" alt="{{ card.image_alt }}" loading="lazy" decoding="async">
+    </div>
+    <div class="featured-card__body">
+        <h3>{{ card.title }}</h3>
+        <p class="featured-card__stack">{{ card.tags | join(sep=" · ") }}</p>
+        <p>{{ card.summary }}</p>
+        <div class="featured-card__actions">
+            {% for cta in card.links %}
+                {% set external = cta.href is starting_with("https://") %}{% set internal = cta.href is starting_with("/") %}{% if not cta.href or not cta.label or not external and not internal %}{{ throw(message="Invalid featured project CTA: " ~ card.title) }}{% endif %}
+                <a class="home-btn{% if loop.first %} home-btn--primary{% endif %}" href="{{ cta.href }}">{{ cta.label }}</a>
+            {% endfor %}
+        </div>
+    </div>
+</article>

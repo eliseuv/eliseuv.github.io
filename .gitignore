@@ -8,6 +8,7 @@ result-*
 
 # Zola
 public/
+/static/processed_images/
 
 # Sass
 .sass-cache

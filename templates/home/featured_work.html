@@ -1,127 +1,19 @@
-{% set site_repo = resume.personal.github ~ "/" ~ resume.personal.github ~ ".github.io" %}
-{% set spectral = get_page(path="simulations/spectral_criticality.md") %}
-{% set chiarella = get_page(path="simulations/chiarella.md") %}
-{% set tsp = get_page(path="simulations/tsp_annealing.md") %}
-{% set simulations_section = get_section(path="simulations/_index.md") %}
-{% set tsp_repo = home_links::project_repo(id="tsp-sa", resume=resume) %}
-{% set tsp_project = resume.projects | filter(attribute="repo", value=tsp_repo) | first %}
-<section id="work" class="home-section" aria-labelledby="work-heading">
-    <header class="home-section__header">
-        <h2 id="work-heading">Featured Work</h2>
-        <ol class="home-flow" aria-label="From publication to browser">
-            <li>Published research</li>
-            <li>Rust computational model</li>
-            <li>WebAssembly</li>
-            <li>Interactive browser simulation</li>
-        </ol>
-    </header>
-
+<section id="work" class="home-section" aria-labelledby="featured-work">
+    <header class="home-section__header"><h2 id="featured-work">Featured Work</h2></header>
+    {% set_global featured = [] %}
+    {% set_global ranks = [] %}
+    {% for project in resume.projects %}
+        {% if project.homepage and project.homepage.featured %}
+            {% set card = project.homepage %}
+            {% if not card.rank or card.rank in ranks %}{{ throw(message="Featured project rank missing or duplicated: " ~ project.repo) }}{% endif %}
+            {% if not card.summary or not card.image or not card.image_alt or not card.links %}{{ throw(message="Featured project requires summary, visual, alt text and CTA: " ~ project.repo) }}{% endif %}
+            {% set_global ranks = ranks | concat(with=card.rank) %}
+            {% set_global featured = featured | concat(with=card) %}
+        {% endif %}
+    {% endfor %}
+    {% if featured | length != 3 %}{{ throw(message="Homepage requires exactly three featured projects") }}{% endif %}
     <div class="featured-grid">
-        <article class="featured-card featured-card--flagship">
-            {# Same target as the card's first button, so it is kept out of the tab order #}
-            <a class="featured-card__media" href="{{ spectral.path | safe }}" tabindex="-1" aria-hidden="true">
-                {% set image = get_image_metadata(path="img/home/spectral_criticality.webp") %}
-                <img src="{{ get_url(path='img/home/spectral_criticality.webp') | safe }}"
-                    alt="Spectral criticality simulation: eigenvalue histogram of a correlation matrix against the Marchenko-Pastur law, and temperature scans of its spectral moments across the critical point."
-                    loading="lazy" decoding="async" width="{{ image.width }}" height="{{ image.height }}"
-                    data-animated-src="{{ get_url(path='img/home/spectral_criticality.anim.webp') | safe }}">
-            </a>
-
-            <div class="featured-card__body">
-                <h3>{{ spectral.title }}</h3>
-                <p class="featured-card__stack">{{ home_links::project_languages(names=spectral.extra.links.projects, resume=resume) }}</p>
-                <p>{{ spectral.description }}</p>
-
-                <div class="featured-card__actions">
-                    <a class="home-btn home-btn--primary" href="{{ spectral.path | safe }}">Simulation</a>
-                    <a class="home-btn" href="{{ home_links::doi_link(doi=spectral.extra.links.publications | first, resume=resume) | safe }}" target="_blank" rel="noopener">Publication</a>
-                    <a class="home-btn" href="https://github.com/{{ site_repo | safe }}/tree/main/simulations/spectral_criticality" target="_blank" rel="noopener">Source</a>
-                </div>
-            </div>
-        </article>
-
-        <article class="featured-card">
-            <a class="featured-card__media" href="{{ chiarella.path | safe }}" tabindex="-1" aria-hidden="true">
-                {% set image = get_image_metadata(path="img/home/chiarella.webp") %}
-                <img src="{{ get_url(path='img/home/chiarella.webp') | safe }}"
-                    alt="Chiarella market model: phase portrait of mispricing against the trend signal, with price, fundamental value, mispricing, returns and a histogram of the mispricing."
-                    loading="lazy" decoding="async" width="{{ image.width }}" height="{{ image.height }}"
-                    data-animated-src="{{ get_url(path='img/home/chiarella.anim.webp') | safe }}">
-            </a>
-
-            <div class="featured-card__body">
-                <h3>{{ chiarella.title }}</h3>
-                {# No resume project behind it, so the stack is the page's own skills #}
-                <p class="featured-card__stack">{{ chiarella.extra.links.skills | join(sep=" · ") }}</p>
-                <p>{{ chiarella.description }}</p>
-
-                <div class="featured-card__actions">
-                    <a class="home-btn home-btn--primary" href="{{ chiarella.path | safe }}">Simulation</a>
-                    <a class="home-btn" href="https://github.com/{{ site_repo | safe }}/tree/main/simulations/chiarella" target="_blank" rel="noopener">Source</a>
-                </div>
-            </div>
-        </article>
-
-        <article class="featured-card">
-            <a class="featured-card__media" href="{{ tsp.path | safe }}" tabindex="-1" aria-hidden="true">
-                {% set image = get_image_metadata(path="img/home/tsp_annealing.webp") %}
-                <img src="{{ get_url(path='img/home/tsp_annealing.webp') | safe }}"
-                    alt="Simulated annealing on the traveling salesman problem: a tour through randomly placed cities shortening from random to optimized as the temperature falls, with cost and acceptance-rate plots."
-                    loading="lazy" decoding="async" width="{{ image.width }}" height="{{ image.height }}"
-                    data-animated-src="{{ get_url(path='img/home/tsp_annealing.anim.webp') | safe }}">
-            </a>
-
-            <div class="featured-card__body">
-                <h3>{{ tsp.title }}</h3>
-                <p class="featured-card__stack">{{ home_links::project_languages(names=["tsp-sa"], resume=resume) }}</p>
-                <p>{{ tsp_project.points | first }}</p>
-
-                <div class="featured-card__actions">
-                    <a class="home-btn home-btn--primary" href="{{ tsp.path | safe }}">Simulation</a>
-                    {# The paper is found the way the resume links it: a publication listing this project #}
-                    {% for publication in resume.publications %}
-                    {% set linked = publication.projects | default(value=[]) %}
-                    {% if "tsp-sa" in linked %}
-                    <a class="home-btn" href="https://doi.org/{{ publication.doi | safe }}" target="_blank" rel="noopener">Publication</a>
-                    {% endif %}
-                    {% endfor %}
-                    <a class="home-btn" href="https://github.com/{{ tsp_repo | safe }}" target="_blank" rel="noopener">Source</a>
-                </div>
-            </div>
-        </article>
+        {% for card in featured | sort(attribute="rank") %}{% include "home/project_card.html" %}{% endfor %}
     </div>
-
-    <a class="home-more" href="{{ simulations_section.path | safe }}">Explore all {{ simulations_section.pages | length }} simulations →</a>
-
-    {# The still is the last frame of the animation. The animation is only fetched once a card is
-    hovered or focused, and swapped in after it loads so the card never shows a partial frame. #}
-    <script>
-        if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
-            for (const card of document.querySelectorAll(".featured-card")) {
-                const image = card.querySelector("img[data-animated-src]");
-                if (!image) continue;
-                const still = image.src;
-                let active = false;
-                let animation = null;
-                const start = () => {
-                    active = true;
-                    if (!animation) {
-                        animation = new Image();
-                        animation.addEventListener("load", () => { if (active) image.src = animation.src; });
-                        animation.src = image.dataset.animatedSrc;
-                    } else if (animation.complete) {
-                        image.src = animation.src;
-                    }
-                };
-                const stop = () => {
-                    active = false;
-                    image.src = still;
-                };
-                card.addEventListener("pointerenter", start);
-                card.addEventListener("pointerleave", stop);
-                card.addEventListener("focusin", start);
-                card.addEventListener("focusout", (event) => { if (!card.contains(event.relatedTarget)) stop(); });
-            }
-        }
-    </script>
+    <a class="home-more" href="/simulations/">Explore all simulations →</a>
 </section>
