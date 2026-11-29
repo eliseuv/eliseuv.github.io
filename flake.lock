@@ -3,11 +3,11 @@
     "category-theory": {
       "flake": false,
       "locked": {
-        "lastModified": 1795925061,
-        "narHash": "sha256-BZZppJASd4dXlWTs2ngaJUDmBF5TrXhorrBncEZDzio=",
+        "lastModified": 1795926069,
+        "narHash": "sha256-gDed/6ogoONSgoKuONop8M9ufdFCskQkAWwKafUdhQI=",
         "owner": "eliseuv",
         "repo": "category-theory",
-        "rev": "c28f5bcba841566ff94ea86c8bbf8e43b4684705",
+        "rev": "3431c76bd385a6d4f3fbc8dc5f4b3eee2e0d9815",
         "type": "github"
       },
       "original": {
