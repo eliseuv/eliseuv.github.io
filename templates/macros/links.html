@@ -7,9 +7,9 @@ a link compute the reverse direction themselves (see resume.html).
 Every chip resolves its id against resume/content.yml and throws on an unknown
 one, so a typo in a link fails the build instead of silently dropping the chip.
 
-Future work: blog posts can join by taking the same `[extra.links]` front matter,
+Future work: notes can join by taking the same `[extra.links]` front matter,
 rendering `related` in blog_page.html, and adding
-`get_section(path="blog/_index.md").pages` next to the simulation pages wherever
+`get_section(path="notes/_index.md").pages` next to the simulation pages wherever
 back-links are collected (resume.html).
 #}
 
