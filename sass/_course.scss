@@ -37,6 +37,18 @@
     }
 }
 
+// Source link under a Lean snippet embedded by a course's renderer
+.post-content .lean-source {
+    margin-top: -0.75rem;
+    text-align: right;
+    font-family: $font-mono;
+    font-size: 0.75rem;
+
+    a {
+        color: $text-dim;
+    }
+}
+
 // Display math can be wider than a phone screen; scroll it instead of the page
 .post-content .katex-display {
     overflow-x: auto;
