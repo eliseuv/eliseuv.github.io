@@ -112,7 +112,13 @@ def sync(slug: str, repo_root: Path) -> None:
     if not source.is_dir():
         print(f"{slug}: {source} has no notes yet, skipping")
         return
-    shutil.copytree(source, destination)
+    # Sources come from the read-only Nix store, and copytree keeps modes: copy
+    # contents only, and reopen the directories, so the copy can be rewritten
+    # below and removed by the next sync.
+    shutil.copytree(source, destination, copy_function=shutil.copyfile)
+    for directory in [destination, *destination.rglob("*")]:
+        if directory.is_dir():
+            directory.chmod(0o755)
     for page in destination.rglob("*.md"):
         page.write_text(protect_markdown(page.read_text()))
     print(f"{slug}: synced {source} -> {destination}")
