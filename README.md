@@ -22,11 +22,13 @@ flowchart LR
         artsys["artificial-systems<br/>research crate, submodule"]
         tpl["readme/README.md.j2"]
         redir["redirect/"]
+        courses["course repos<br/>notes/, flake inputs"]
     end
 
     subgraph "Nix flake apps"
         nsim[".#simulations<br/>cargo → wasm-bindgen → wasm-opt"]
         nres[".#resume<br/>Typst"]
+        nnotes[".#notes<br/>sync_notes.py"]
         nzola[".#zola"]
         nreadme[".#readme<br/>minijinja"]
         ndeploy[".#deploy<br/>wrangler"]
@@ -49,6 +51,7 @@ flowchart LR
     nzola -- public/ --> ndeploy --> site
     tpl --> nreadme --> profile
     redir --> ghp
+    courses --> nnotes -- content/notes --> nzola
 ```
 
 ## One source of truth
@@ -107,6 +110,29 @@ those scans natively with `just generate-spectral-reference`. When the research 
 improves, updating the site means bumping the submodule and pushing. CI checks
 out submodules and rebuilds everything.
 
+## Notes are courses from their own repos
+
+Each course under [`/notes/`](https://eliseuv.dev/notes/) lives in its own
+repository, next to the code it explains (e.g. a Lean formalization), as a
+`notes/` directory that is a Zola section. Those repos are `flake = false`
+inputs listed in `notesSources` in [`flake.nix`](flake.nix). `nix run .#notes`
+copies each one into `content/notes/<slug>/` (gitignored), and `.#zola` runs it
+before every build. Publishing a course's latest notes is
+`nix flake update <input>` and a push.
+
+The copy step ([`scripts/sync_notes.py`](scripts/sync_notes.py)) escapes the
+punctuation inside every `$...$` and `$$...$$` span. Zola has no math mode, so
+without that its markdown pass would collapse `\\` into `\`, strip the backslash
+from `\{`, `\,` and `\|`, and read `*` as emphasis before KaTeX ever saw the
+page. Pages marked `draft = true` are not built, and the Notes tab appears in
+the nav only once a course or article has a published page.
+
+A course's `_index.md` sets `sort_by = "weight"`, `template = "course.html"` and
+`page_template = "course_page.html"`. Each page carries a `weight` and an
+`extra.chapter`, which groups the course's table of contents. While writing,
+`just notes-local <slug> <path-to-repo>` copies from a local checkout instead,
+and `just dev-drafts` serves the unpublished pages too.
+
 ## Reproducible with Nix
 
 [`flake.nix`](flake.nix) pins the whole toolchain: nixpkgs, a Rust toolchain
@@ -117,7 +143,8 @@ binaryen and wrangler. Each build step is a flake app:
 | :--- | :--- |
 | `nix run .#simulations` | Build every simulation to WASM into `static/wasm/` |
 | `nix run .#resume` | Compile the resume PDF into `static/resume.pdf` |
-| `nix run .#zola` | Build the site into `public/` |
+| `nix run .#notes` | Copy every course's notes into `content/notes/` |
+| `nix run .#zola` | Sync notes, then build the site into `public/` |
 | `nix run .#readme` | Render the profile README into `public/README.md` |
 | `nix run .#deploy` | Upload `public/` to Cloudflare Pages |
 | `nix run` | Simulations, resume and site in one go |
