@@ -11,7 +11,7 @@
 
     # Course notes for /notes; see notesSources below
     category-theory = {
-      url = "github:eliseuv/category-theory";
+      url = "github:eliseuv/category-theory/site-notes";
       flake = false;
     };
   };

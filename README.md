@@ -117,7 +117,14 @@ repository, next to the code it explains (e.g. a Lean formalization), as a
 `notes/` directory that is a Zola section. Those repos are `flake = false`
 inputs listed in `notesSources` in [`flake.nix`](flake.nix). `nix run .#notes`
 copies each one into `content/notes/<slug>/` (gitignored), and `.#zola` runs it
-before every build. Publishing a course's latest notes is
+before every build. A course repo may point its input at a branch of rendered
+notes instead of its source: category-theory's CI renders its notes against
+the compiled Lean library and publishes them to its `site-notes` branch.
+
+Publishing is automatic for such a course: after publishing, its CI sends a
+`notes-updated` `repository_dispatch` naming its input, and
+[`deploy.yml`](.github/workflows/deploy.yml) updates that input, builds,
+deploys and then commits the new `flake.lock`. Otherwise it is
 `nix flake update <input>` and a push.
 
 The copy step ([`scripts/sync_notes.py`](scripts/sync_notes.py)) escapes the
@@ -133,7 +140,9 @@ A course's `_index.md` sets `sort_by = "weight"`, `template = "course.html"` and
 `just notes-local <slug> <path-to-repo>` copies from a local checkout instead,
 and `just dev-drafts` serves the unpublished pages too.
 
-Notes never quote code. A course with an API reference (e.g. doc-gen4 docs
+Notes never paste code. Code appears only as rendered by the course's own
+repo (category-theory embeds declarations by name, each followed by a
+`.lean-source` link to its lines at that commit). A course with an API reference (e.g. doc-gen4 docs
 published by its own repo) registers the base URL under `extra.api_docs` in
 [`config.toml`](config.toml), and pages link declarations with
 `{{ decl(name="Some.qualified.name") }}`, which goes through doc-gen4's `find/`

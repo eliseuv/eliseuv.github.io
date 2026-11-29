@@ -3,15 +3,16 @@
     "category-theory": {
       "flake": false,
       "locked": {
-        "lastModified": 1795914481,
-        "narHash": "sha256-FthOHOY4qKlwYOc1ApjWrshTRwo0YUwTIt1hoMd1VhE=",
+        "lastModified": 1795925061,
+        "narHash": "sha256-BZZppJASd4dXlWTs2ngaJUDmBF5TrXhorrBncEZDzio=",
         "owner": "eliseuv",
         "repo": "category-theory",
-        "rev": "7ab53801cffa707400ab6d080dd181f0d4ffe059",
+        "rev": "c28f5bcba841566ff94ea86c8bbf8e43b4684705",
         "type": "github"
       },
       "original": {
         "owner": "eliseuv",
+        "ref": "site-notes",
         "repo": "category-theory",
         "type": "github"
       }
