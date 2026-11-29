@@ -1,7 +1,7 @@
 +++
 title = "Notes"
 sort_by = "date"
-template = "under_construction.html"
+template = "notes_index.html"
 page_template = "blog_page.html"
 aliases = ["/blog/"]
 +++

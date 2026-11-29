@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{# Courses are subsections synced from their own repos; one with every page still a draft is left out #}
+{% block content %}
+{% set_global courses = [] %}
+{% for course_path in section.subsections %}
+{% set course = get_section(path=course_path) %}
+{% if course.pages %}{% set_global courses = courses | concat(with=course) %}{% endif %}
+{% endfor %}
+
+{% if not courses and not section.pages %}
+<section class="under-construction-page">
+    <div class="glitch-wrapper">
+        <h1 class="glitch-text intense" data-text="Under Construction">Under Construction</h1>
+    </div>
+    <p class="construction-message">Compiling...</p>
+
+    <div class="progress-container">
+        <div class="progress-bar"></div>
+    </div>
+
+    <a href="/" class="home-link">[Return to Home]</a>
+</section>
+{% else %}
+<header>
+    <h1 class="glitch-text">{{ section.title }}</h1>
+    <div>{{ section.content | safe }}</div>
+</header>
+
+<section>
+    <ul class="section-list">
+        {% for course in courses %}
+        <li class="section-item">
+            <div class="section-body">
+                <a href="{{ course.permalink }}" class="section-title">{{ course.title }}</a>
+                <p class="section-summary">{{ course.description | default(value="") }}</p>
+            </div>
+        </li>
+        {% endfor %}
+        {% for page in section.pages %}
+        <li class="section-item">
+            <div class="section-body">
+                <a href="{{ page.permalink }}" class="section-title">{{ page.title }}</a>
+                <p class="section-summary">{{ page.description | default(value=page.summary | default(value="")) | safe }}</p>
+            </div>
+        </li>
+        {% endfor %}
+    </ul>
+</section>
+{% endif %}
+{% endblock content %}

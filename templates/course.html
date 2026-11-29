@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block head_extra %}
+{% include "partials/katex.html" %}
+{% endblock head_extra %}
+
+{% block content %}
+<article class="post-container">
+    <header class="post-header">
+        <div class="breadcrumbs">
+            <a href="/">~</a>/<a href="/notes">notes</a>/{{ section.components | last }}
+        </div>
+
+        <h1 class="glitch-text">{{ section.title }}</h1>
+    </header>
+
+    <hr>
+
+    <div class="post-content">
+        {{ section.content | safe }}
+    </div>
+
+    {# Pages arrive sorted by weight; a heading is emitted whenever extra.chapter changes #}
+    <nav class="course-toc">
+        <h2>Contents</h2>
+        {% set_global current_chapter = "" %}
+        {% for page in section.pages %}
+        {% set chapter = page.extra.chapter | default(value="") %}
+        {% if chapter != current_chapter %}
+        {% if not loop.first %}</ol>{% endif %}
+        {% if chapter %}<h3 class="course-chapter">{{ chapter }}</h3>{% endif %}
+        <ol class="course-pages">
+        {% set_global current_chapter = chapter %}
+        {% elif loop.first %}
+        <ol class="course-pages">
+        {% endif %}
+            <li><a href="{{ page.permalink }}">{{ page.title }}</a></li>
+        {% if loop.last %}</ol>{% endif %}
+        {% endfor %}
+        {% if not section.pages %}<p class="course-empty">No pages published yet.</p>{% endif %}
+    </nav>
+</article>
+{% endblock content %}

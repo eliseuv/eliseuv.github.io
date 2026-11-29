@@ -1,0 +1,44 @@
+// Course sections under /notes (templates/course.html, course_page.html)
+.course-chapter {
+    font-family: $font-mono;
+    font-size: 0.85rem;
+    color: $accent;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.5rem;
+}
+
+.course-toc {
+    margin-top: 3rem;
+    font-family: $font-mono;
+
+    h2 {
+        font-size: 1.4rem;
+        color: $text-white;
+        border-bottom: 1px solid $border;
+        padding-bottom: 0.5rem;
+    }
+
+    h3.course-chapter {
+        margin-top: 1.5rem;
+    }
+
+    .course-pages {
+        padding-left: 2rem;
+        color: $text-dim;
+
+        li {
+            margin-bottom: 0.4rem;
+        }
+    }
+
+    .course-empty {
+        color: $text-dim;
+    }
+}
+
+// Display math can be wider than a phone screen; scroll it instead of the page
+.post-content .katex-display {
+    overflow-x: auto;
+    overflow-y: hidden;
+}
