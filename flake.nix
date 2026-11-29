@@ -8,6 +8,12 @@
       url = "github:oxalica/rust-overlay";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    # Course notes for /notes; see notesSources below
+    category-theory = {
+      url = "github:eliseuv/category-theory";
+      flake = false;
+    };
   };
 
   outputs =
@@ -16,6 +22,7 @@
       nixpkgs,
       flake-utils,
       rust-overlay,
+      category-theory,
       ...
     }:
     flake-utils.lib.eachDefaultSystem (
@@ -132,7 +139,9 @@
         # keyed by the slug it is published under. Each course repo is a
         # `flake = false` input, so publishing a course's new notes is a
         # `nix flake update <input>`.
-        notesSources = { };
+        notesSources = {
+          inherit category-theory;
+        };
 
         # Copy every course into content/notes/<slug>/ (gitignored). With
         # arguments (`<slug>=<repo-root>`), copy those instead, e.g. a local

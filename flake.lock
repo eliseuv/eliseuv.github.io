@@ -1,5 +1,21 @@
 {
   "nodes": {
+    "category-theory": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1795914481,
+        "narHash": "sha256-FthOHOY4qKlwYOc1ApjWrshTRwo0YUwTIt1hoMd1VhE=",
+        "owner": "eliseuv",
+        "repo": "category-theory",
+        "rev": "7ab53801cffa707400ab6d080dd181f0d4ffe059",
+        "type": "github"
+      },
+      "original": {
+        "owner": "eliseuv",
+        "repo": "category-theory",
+        "type": "github"
+      }
+    },
     "flake-utils": {
       "inputs": {
         "systems": "systems"
@@ -36,6 +52,7 @@
     },
     "root": {
       "inputs": {
+        "category-theory": "category-theory",
         "flake-utils": "flake-utils",
         "nixpkgs": "nixpkgs",
         "rust-overlay": "rust-overlay"
