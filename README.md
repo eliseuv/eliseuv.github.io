@@ -133,6 +133,12 @@ A course's `_index.md` sets `sort_by = "weight"`, `template = "course.html"` and
 `just notes-local <slug> <path-to-repo>` copies from a local checkout instead,
 and `just dev-drafts` serves the unpublished pages too.
 
+Notes never quote code. A course with an API reference (e.g. doc-gen4 docs
+published by its own repo) registers the base URL under `extra.api_docs` in
+[`config.toml`](config.toml), and pages link declarations with
+`{{ decl(name="Some.qualified.name") }}`, which goes through doc-gen4's `find/`
+page.
+
 ## Reproducible with Nix
 
 [`flake.nix`](flake.nix) pins the whole toolchain: nixpkgs, a Rust toolchain

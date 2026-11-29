@@ -15,3 +15,7 @@ theme = "synthwave-84"
 
 [extra]
 # Put all your custom variables here
+
+# doc-gen4 API docs of each course under /notes, keyed by course slug (the decl shortcode)
+[extra.api_docs]
+category-theory = "https://eliseuv.github.io/category-theory/"

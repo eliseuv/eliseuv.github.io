@@ -1,0 +1,7 @@
+{#- Links a fully qualified Lean name into its course's doc-gen4 API docs. The base URL comes from
+    config.extra.api_docs, keyed by course slug: shortcodes can't read the course's _index.md. doc-gen4's
+    find/ page resolves the name, so notes never need to know which module declares it. -#}
+{%- set slug = page.components | nth(n=1) -%}
+{%- set base = config.extra.api_docs[slug] | default(value="") -%}
+{%- if not base -%}{{ throw(message="decl: no config.extra.api_docs entry for course " ~ slug) }}{%- endif -%}
+<a class="decl" href="{{ base | trim_end_matches(pat="/") }}/find/?pattern={{ name | urlencode }}#doc"><code>{{ text | default(value=name) }}</code></a>
