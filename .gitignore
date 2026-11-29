@@ -24,3 +24,6 @@ static/wasm/
 
 # Local
 /todo.md
+
+# Course notes, copied from their own repos by scripts/sync_notes.py
+/content/notes/category-theory/

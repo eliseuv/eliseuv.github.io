@@ -128,9 +128,33 @@
             readme/README.md.j2 resume/content.yml -o public/README.md
         '';
 
+        # Courses under /notes, each from its own repo's notes/ directory,
+        # keyed by the slug it is published under. Each course repo is a
+        # `flake = false` input, so publishing a course's new notes is a
+        # `nix flake update <input>`.
+        notesSources = { };
+
+        # Copy every course into content/notes/<slug>/ (gitignored). With
+        # arguments (`<slug>=<repo-root>`), copy those instead, e.g. a local
+        # checkout while writing notes.
+        syncNotes = pkgs.writeShellScriptBin "sync-notes" ''
+          set -euo pipefail
+          export PATH="${pkgs.git}/bin:$PATH"
+          if [ "$#" -eq 0 ]; then
+            set -- ${
+              pkgs.lib.concatStringsSep " " (
+                pkgs.lib.mapAttrsToList (slug: source: "${slug}=${source}") notesSources
+              )
+            }
+          fi
+          ${pkgs.python3}/bin/python3 ${./scripts/sync_notes.py} "$@"
+        '';
+
         # Build Zola Site
         buildZola = pkgs.writeShellScriptBin "build-zola" ''
           set -euo pipefail
+          echo ">> Syncing notes..."
+          ${syncNotes}/bin/sync-notes
           echo ">> Building Zola Site..."
           ${pkgs.zola}/bin/zola build
         '';
@@ -221,6 +245,9 @@
           };
           readme = flake-utils.lib.mkApp {
             drv = buildReadme;
+          };
+          notes = flake-utils.lib.mkApp {
+            drv = syncNotes;
           };
           zola = flake-utils.lib.mkApp {
             drv = buildZola;

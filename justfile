@@ -10,6 +10,16 @@ default:
 dev:
     zola serve
 
+# Copy course notes from a local checkout instead of the pinned flake input,
+# e.g. `just notes-local category-theory ~/Projects/learning/category-theory`;
+# then `just dev-drafts` to see unpublished pages.
+notes-local slug path:
+    nix run .#notes -- "{{slug}}={{path}}"
+
+# Serve with draft pages included.
+dev-drafts:
+    zola serve --drafts
+
 # Validate internal/external links and structure without building output.
 check:
     zola check
@@ -32,7 +42,11 @@ build-resume:
 build-readme:
     nix run .#readme
 
-# Build only the Zola site (expects simulations/resume already built).
+# Copy every course's notes from the pinned flake inputs into content/notes.
+build-notes:
+    nix run .#notes
+
+# Build only the Zola site (expects simulations/resume already built); syncs notes first.
 build-zola:
     nix run .#zola
 
