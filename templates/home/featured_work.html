@@ -1,7 +1,6 @@
 {% set simulations_section = get_section(path="simulations/_index.md") %}
 <section id="work" class="home-section" aria-labelledby="work-heading">
     <h2 id="work-heading">Featured Work</h2>
-    <p class="home-section-note">{{ section.extra.research_flow }}</p>
 
     {% for featured in section.extra.featured %}
     {% set simulation = get_page(path=featured.page) %}

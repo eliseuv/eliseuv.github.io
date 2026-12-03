@@ -1,18 +1,12 @@
 {#
 Email and profile links, shared by the résumé and the homepage.
-Set `email_placement` before including to move the email: "above" the link row on its
-own line (the default), "inline" at the end of the row, or "none" to leave it out.
+Set `email_placement` to "above" (the default), "below", "inline", or "none".
 #}
 <div class="contact-info">
     {% set email = resume.personal.email %}
     {% set email_placement = email_placement | default(value="above") %}
     {% if email and email_placement == "above" %}
-    <div class="contact-email">
-        <a href="mailto:{{ email }}">
-            <span class="icon-link" style="margin-right: 0.3rem;">{% include "icons/mail.html" %}</span>
-            {{ email }}
-        </a>
-    </div>
+    {% include "partials/contact_email.html" %}
     {% endif %}
     <div class="contact-links">
         {% if resume.personal.github %}
@@ -66,4 +60,7 @@ own line (the default), "inline" at the end of the row, or "none" to leave it ou
         </span>
         {% endif %}
     </div>
+    {% if email and email_placement == "below" %}
+    {% include "partials/contact_email.html" %}
+    {% endif %}
 </div>

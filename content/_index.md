@@ -5,8 +5,6 @@ sort_by = "date"
 template = "index.html"
 
 [extra]
-research_flow = "Published research → Rust computational model → WebAssembly → interactive browser simulation"
-contact_intro = "Software engineer with a background in high-performance computing and computational science."
 build_intro = "One information source and one research-grade scientific library. Reproducible builds. Automated deployment."
 build_notes = """
 My experience, skills, projects, and publications live in [one YAML file](https://github.com/eliseuv/eliseuv.github.io/blob/main/resume/content.yml). Zola uses it for the [web résumé](/resume/), Typst produces the [résumé PDF](/resume.pdf), and minijinja generates the profile README published on [GitHub](https://github.com/eliseuv/eliseuv) and mirrored on [GitLab](https://gitlab.com/eliseuv).

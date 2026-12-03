@@ -18,6 +18,7 @@
     <h1 id="home-name">{{ resume.personal.name }}</h1>
     <p class="home-headline">{{ resume.personal.keywords | join(sep=" & ") }}</p>
     <div class="home-bio">{{ section.content | safe }}</div>
+    {% set email_placement = "below" %}
     {% include "partials/contact_info.html" %}
 </section>
 
@@ -29,10 +30,8 @@
 {% block footer %}
 <footer id="contact" class="home-footer" aria-labelledby="contact-heading">
     {% set resume = load_data(path="resume/content.yml") %}
-    <div>
-        <h2 id="contact-heading">Interested in working together?</h2>
-        <p>{{ section.extra.contact_intro }}</p>
-    </div>
+    <h2 id="contact-heading">Interested in working together?</h2>
+    {% set email_placement = "below" %}
     {% include "partials/contact_info.html" %}
 </footer>
 {% endblock footer %}
