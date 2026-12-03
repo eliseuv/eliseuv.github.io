@@ -5,6 +5,7 @@ description = "Random matrix analysis of time series from many independent copie
 
 [extra]
 thumbnail = "/svg/simulations/spectral_criticality.svg"
+source_url = "https://github.com/eliseuv/eliseuv.github.io/tree/main/simulations/spectral_criticality"
 references = [
     "dasilva2023",
     "10.1007/s13538-023-01295-9",

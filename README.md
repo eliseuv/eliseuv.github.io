@@ -1,6 +1,6 @@
 # [eliseuv.dev](https://eliseuv.dev)
 
-My personal website, resume PDF and GitHub profile README, all generated from this
+My personal website, résumé PDF and GitHub profile README, all generated from this
 one repository.
 
 ## Updating is a push to `main`
@@ -8,7 +8,7 @@ one repository.
 Everything here is derived. To add a job, a publication or a project, I edit one
 YAML entry. To improve a simulation, I change the Rust code, or bump the research
 crate it depends on. Then I push to `main`. CI rebuilds the WebAssembly
-simulations, the resume PDF and the site, deploys to Cloudflare Pages, and
+simulations, the résumé PDF and the site, deploys to Cloudflare Pages, and
 regenerates the GitHub profile README. Nothing is built, uploaded or copied
 between places by hand, so the site, the PDF and the profile can't drift apart.
 
@@ -59,16 +59,17 @@ flowchart LR
 [`resume/content.yml`](resume/content.yml) holds my experience, education,
 skills, projects and publications. Every consumer reads it directly:
 
-- **Resume PDF**: [`resume/resume.typ`](resume/resume.typ) loads it with Typst's
+- **Résumé PDF**: [`resume/resume.typ`](resume/resume.typ) loads it with Typst's
   `yaml()` and typesets the PDF that the site serves.
 - **Website**: the Zola templates read it through `load_data`. This covers the
-  landing page, the full resume at `/resume/`, the project lists and the
-  simulation pages. The landing page's own copy is written in its templates
-  ([`templates/home/`](templates/home)); names, roles, projects, publications
-  and simulations are looked up by id.
+  landing page, the full résumé at `/resume/`, the project lists and the
+  simulation pages. The homepage bio and ordered selection of simulation paths
+  live in [`content/_index.md`](content/_index.md). Zola resolves those paths to
+  the simulation pages, which supply the titles and URLs. The homepage also reads
+  its build explanation from [`content/_index.md`](content/_index.md).
 - **GitHub profile README**: [`readme/README.md.j2`](readme/README.md.j2) renders
   it with minijinja. The tech-stack badges come from the same skills and
-  projects that the resume lists.
+  projects that the résumé lists.
 - **Citations**: simulation pages cite entries from
   [`bibliography/references.yml`](bibliography/references.yml). My own papers
   are cited by the DOI of a publication in `content.yml`, so a paper is declared
@@ -157,12 +158,12 @@ binaryen and wrangler. Each build step is a flake app:
 | App | Does |
 | :--- | :--- |
 | `nix run .#simulations` | Build every simulation to WASM into `static/wasm/` |
-| `nix run .#resume` | Compile the resume PDF into `static/resume.pdf` |
+| `nix run .#resume` | Compile the résumé PDF into `static/resume.pdf` |
 | `nix run .#notes` | Copy every course's notes into `content/notes/` |
 | `nix run .#zola` | Sync notes, then build the site into `public/` |
 | `nix run .#readme` | Render the profile README into `public/README.md` |
 | `nix run .#deploy` | Upload `public/` to Cloudflare Pages |
-| `nix run` | Simulations, resume and site in one go |
+| `nix run` | Simulations, résumé and site in one go |
 
 CI runs these exact commands, so there is no separate CI toolchain that could
 drift from my machine. If it builds locally, it builds in CI. For the same
@@ -174,12 +175,12 @@ Nix.
 
 | Workflow | Trigger | What it does |
 | :--- | :--- | :--- |
-| [`deploy.yml`](.github/workflows/deploy.yml) | Every push to `main` | Restores the Nix store cache (keyed on `flake.nix`/`flake.lock`), builds simulations → resume → site, deploys to Cloudflare Pages |
+| [`deploy.yml`](.github/workflows/deploy.yml) | Every push to `main` | Restores the Nix store cache (keyed on `flake.nix`/`flake.lock`), builds simulations → résumé → site, deploys to Cloudflare Pages |
 | [`profile-readme.yml`](.github/workflows/profile-readme.yml) | Pushes touching `resume/content.yml` or `readme/` | Renders the profile README and commits it to [`eliseuv/eliseuv`](https://github.com/eliseuv/eliseuv), but only if it changed. The push triggers that repo's workflows, which keep its GitLab mirror in sync |
 | [`redirect.yml`](.github/workflows/redirect.yml) | Pushes touching `redirect/` | Publishes a redirect stub to `gh-pages` as both `index.html` and `404.html`, so every old `eliseuv.github.io` link lands on eliseuv.dev |
 
 Credentials and private data (Cloudflare token, profile-repo token, phone number)
-live only in GitHub secrets. The phone number is injected into the resume at
+live only in GitHub secrets. The phone number is injected into the résumé at
 build time and never committed.
 
 ## Local development
@@ -187,6 +188,6 @@ build time and never committed.
 ```sh
 nix develop      # or let direnv load the flake
 just dev         # zola serve with live reload
-just build       # full build: simulations, resume, site
+just build       # full build: simulations, résumé, site
 just --list      # everything else (watch-resume, fmt, clippy, deploy, ...)
 ```

@@ -46,13 +46,14 @@
         {% set course = get_section(path=course_path) %}
         {% if course.pages | length > 0 %}{% set_global notes_published = true %}{% endif %}
         {% endfor %}
+        {% set resume_section = get_section(path="resume/_index.md") %}
         <nav class="site-nav">
             <a href="/" class="site-nav__name">eliseuv.dev</a>
             <span class="site-nav__links">
                 <a href="/">[Home]</a>
                 <a href="/simulations/">[Simulations]</a>
                 {% if notes_published %}<a href="/notes/">[Notes]</a>{% endif %}
-                <a href="/resume/">[Resume]</a>
+                <a href="{{ resume_section.path }}">[{{ resume_section.title }}]</a>
             </span>
         </nav>
         <hr>
@@ -63,6 +64,8 @@
         {% block content %}{% endblock content %}
 
     </main>
+
+    {% block footer %}{% endblock footer %}
 
     <script>
         document.addEventListener('DOMContentLoaded', () => {
@@ -80,8 +83,10 @@
                 link.addEventListener('click', (e) => {
                     const href = link.getAttribute('href');
 
-                    // Filter out external links, anchors, or new tabs
-                    if (!href || href.startsWith('#') || link.target === '_blank' || href.startsWith('http') && !href.includes(window.location.hostname)) {
+                    // Leave non-page links and browser shortcuts to the browser.
+                    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey ||
+                        !href || href.startsWith('#') || link.target || link.hasAttribute('download') ||
+                        !['http:', 'https:'].includes(link.protocol) || link.origin !== window.location.origin) {
                         return;
                     }
 

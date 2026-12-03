@@ -5,6 +5,7 @@ description = "Extended Chiarella model of a market with fundamentalists, trend 
 
 [extra]
 thumbnail = "/svg/simulations/chiarella.svg"
+source_url = "https://github.com/eliseuv/eliseuv.github.io/tree/main/simulations/chiarella"
 references = [
     "chiarella1992",
     "majewski2020",

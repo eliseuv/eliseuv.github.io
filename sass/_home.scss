@@ -1,413 +1,217 @@
-// --- Landing page (templates/index.html, templates/home/) ---
-// Mobile first; everything is namespaced so the resume and simulation pages are untouched.
-
-$home-tablet: 600px;
-$home-desktop: 900px;
-
 body.home {
-    // Cards side by side need more room than the 800px reading width
-    max-width: 1040px;
+    max-width: 64rem;
 }
 
 .home {
-    main a:focus-visible,
-    .home-btn:focus-visible {
+    main {
+        font-size: 1rem;
+    }
+
+    a:focus-visible {
         outline: 2px solid $tokyo-cyan;
-        outline-offset: 3px;
+        outline-offset: 4px;
+    }
+
+    main a,
+    .contact-email a {
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
+    }
+
+    .contact-info {
+        align-items: flex-start;
+    }
+
+    .contact-links {
+        justify-content: flex-start;
     }
 }
 
-// --- Shared pieces ---
-.home-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    min-height: 44px;
-    padding: 0 1rem;
-    border: 1px solid $border;
-    color: $text-light;
-    font-family: $font-mono;
-    font-size: 0.9rem;
-    transition: all 0.2s;
-
-    @include tech-btn-hover;
-
-    .icon-link {
-        width: 1.1em;
-
-        svg {
-            width: 100%;
-            height: auto;
-        }
-    }
-}
-
-.home-btn--primary {
-    border-color: $accent;
-    background: rgba($accent, 0.1);
-    color: $accent;
-}
-
-.home-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-    margin: 1.5rem 0;
-}
-
-.home-more {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    font-family: $font-mono;
-}
-
-.home-section {
-    margin-top: 4.5rem;
-}
-
-.home-section__header {
-    margin-bottom: 1.5rem;
-
-    h2 {
-        margin: 0;
-        font-family: $font-mono;
-
-        &::before {
-            content: "## ";
-            color: $accent;
-        }
-    }
-
-    p {
-        margin: 0.5rem 0 0;
-        color: $text-dim;
-    }
-}
-
-// Global `ul li span` styling (dim + left margin) is meant for list pages, not these lists
-.profile-card__list,
-.home-flow {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-
-    li {
-        margin-bottom: 0;
-    }
-}
-
-// Outranks the global `ul li span:not(...)` selector, which would dim and indent these
-.home main li span {
-    margin-left: 0;
-    color: inherit;
-}
-
-
-// Vertical arrow chain; turns horizontal once there is room
-.home-flow {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    font-family: $font-mono;
-    font-size: 0.9rem;
-
-    .home-section__header & {
-        margin-top: 1rem;
-    }
-
-    li {
-        padding: 0.4rem 0.75rem;
-        border: 1px solid $border;
-        background: $bg-code;
-        color: $text-light;
-
-        & + li {
-            position: relative;
-            margin-top: 1.6rem;
-
-            &::before {
-                content: "↓";
-                position: absolute;
-                top: -1.5rem;
-                left: 0.75rem;
-                color: $accent;
-            }
-        }
-    }
-
-    @media (min-width: $home-desktop) {
-        flex-direction: row;
-        align-items: center;
-
-        li + li {
-            margin-top: 0;
-            margin-left: 2rem;
-
-            &::before {
-                content: "→";
-                top: 50%;
-                left: -1.4rem;
-                transform: translateY(-50%);
-            }
-        }
-    }
-}
-
-// --- Hero ---
-.home-hero {
-    padding: 2rem 0 1rem;
+.home-intro {
+    padding-block: clamp(1rem, 4vw, 3rem);
 
     h1 {
         margin: 0;
         font-family: $font-mono;
-        font-size: clamp(1.9rem, 7vw, 3rem);
+        font-size: clamp(1.9rem, 6vw, 3rem);
         line-height: 1.15;
     }
+
+    .contact-info {
+        margin-top: 1.25rem;
+    }
 }
 
-.home-hero__headline {
-    margin: 0.75rem 0 0;
+.home-headline {
+    margin: 0.65rem 0 0;
     color: $accent;
     font-family: $font-mono;
-    font-size: clamp(1.1rem, 3.5vw, 1.4rem);
+    font-size: clamp(1rem, 3vw, 1.25rem);
 }
 
-.home-hero__summary {
-    max-width: 38rem;
-    margin: 1.25rem 0 0;
+.home-bio,
+.home-build-notes {
+    max-width: 70ch;
     color: $text-light;
-    font-size: 1.05rem;
 }
 
-.home-hero__stack {
-    margin: 1rem 0 0;
-}
-
-// Every chip on the landing page is a skill or topic, so the kind prefix would only repeat
-.home-hero__stack .link-chip::before,
-.focus-column .link-chip::before {
-    content: none;
-}
-
-// The landing page is left-aligned, unlike the centered business card
-.home .contact-info {
-    align-items: flex-start;
-
-    .contact-links {
-        justify-content: flex-start;
-
-        // The full row does not fit on phones; wrapping would leave a dangling `//`
-        @media (max-width: $home-tablet - 1px) {
-            row-gap: 0.3rem;
-
-            .contact-links__email {
-                flex-basis: 100%;
-            }
-
-            span:has(+ .contact-links__email)::after {
-                content: none;
-            }
-        }
-    }
-}
-
-.home-hero .contact-info {
-    margin-top: 1.5rem;
-}
-
-// --- Featured work ---
-.featured-grid {
-    display: grid;
-    gap: 1.25rem;
-
-    @media (min-width: $home-tablet) {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-}
-
-.featured-card {
-    display: flex;
-    flex-direction: column;
-    border: 1px solid $border;
-    background: $bg-code;
-
-    h3 {
-        margin: 0;
-        font-family: $font-mono;
-    }
-
-    p {
-        margin: 0.75rem 0 0;
-    }
-}
-
-.featured-card__media {
-    display: block;
-    border-bottom: 1px solid $border;
-    background: $bg-color;
-
-    img {
-        display: block;
-        width: 100%;
-        height: auto;
-    }
-}
-
-// The grid has no bottom margin of its own, unlike the paragraphs other home-more links follow
-.featured-grid + .home-more {
-    margin-top: 0.75rem;
-}
-
-.featured-card__body {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-    padding: 1.25rem;
-}
-
-.featured-card__stack {
-    color: $tokyo-cyan;
-    font-family: $font-mono;
-    font-size: 0.8rem;
-}
-
-.featured-card__actions {
+.home-link-row,
+.home-skill-links {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.6rem;
-    margin-top: auto;
-    padding-top: 1.25rem;
+    column-gap: 1.25rem;
+    row-gap: 0.5rem;
 }
 
-.featured-card--flagship {
-    border-color: rgba($accent, 0.6);
+.home .home-skill-links .link-chip {
+    background: none;
+    border: 0;
+    box-shadow: none;
+    padding: 0;
+    text-decoration: underline;
 
-    @media (min-width: $home-tablet) {
-        grid-column: 1 / -1;
-    }
-
-    @media (min-width: $home-desktop) {
-        flex-direction: row;
-
-        .featured-card__media {
-            flex: 0 0 58%;
-            border-bottom: 0;
-            border-right: 1px solid $border;
-            display: flex;
-            align-items: center;
-        }
-    }
-
-    h3 {
-        font-size: 1.4rem;
+    &::before {
+        content: none;
     }
 }
 
-// --- Profile: current job, formation, projects, then focus ---
-.profile-grid,
-.focus-grid {
-    display: grid;
-    gap: 1.25rem;
+.home-section,
+.home-footer {
+    border-top: 1px solid $border;
+    margin-top: clamp(2rem, 4vw, 3rem);
+    padding-top: clamp(1.25rem, 3vw, 2rem);
 }
 
-.profile-grid {
-    @media (min-width: $home-desktop) {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
+.home-intro + .home-section {
+    margin-top: 0;
 }
 
-.profile-card {
-    display: flex;
-    flex-direction: column;
-    padding: 1.25rem;
-    border-left: 2px solid $accent;
-    background: $bg-code;
-
-    // Side by side, each card's header (title and name) and description share rows with the
-    // other cards, so a long title in one card does not push its row out of line with the rest
-    @media (min-width: $home-desktop) {
-        display: grid;
-        grid-row: span 2;
-        grid-template-rows: subgrid;
-        row-gap: 0;
-        align-content: start;
-    }
-
-    h3 {
-        margin: 0;
-        font-family: $font-mono;
-        font-size: 1.05rem;
-
-        a {
-            color: $text-white;
-
-            @include tech-link-hover;
-        }
-    }
-}
-
-// Overrides the 2rem gap the site header takes from the global `header` rule
-.profile-card__header {
-    margin-bottom: 0.75rem;
-}
-
-.profile-card p.profile-card__name {
-    margin: 0.3rem 0 0;
-    color: $text-dim;
-    font-family: $font-mono;
-    font-size: 0.85rem;
-}
-
-.profile-card p.profile-card__description {
+.home-section h2,
+.home-footer h2 {
     margin: 0;
-    color: $text-light;
+    font-family: $font-mono;
+    font-size: clamp(1.25rem, 3vw, 1.6rem);
+}
+
+.home-section-note {
+    margin: 0.5rem 0 0;
+    color: $text-dim;
+}
+
+.featured-work,
+.home-profile-entry {
+    display: grid;
+    align-items: start;
+    gap: 1rem 2rem;
+    padding-block: 1.25rem;
+
+    h3,
+    p {
+        margin: 0;
+    }
+}
+
+.featured-work + .featured-work,
+.home-profile-entry + .home-profile-entry {
+    border-top: 1px solid $border;
+}
+
+.featured-work {
+    img {
+        width: 100%;
+        max-width: 42rem;
+        height: auto;
+        display: block;
+        border: 1px solid $border;
+        box-sizing: border-box;
+    }
+
+    @media (min-width: 44rem) {
+        grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+
+        &--lead {
+            img {
+                width: auto;
+                max-width: 100%;
+                max-height: 26rem;
+                object-fit: contain;
+            }
+        }
+    }
+}
+
+.featured-work__body {
+    display: grid;
+    gap: 0.6rem;
+    max-width: 65ch;
+}
+
+.home .featured-work__stack {
+    column-gap: 0.75rem;
+
+    .link-chip {
+        color: $tokyo-cyan;
+        font-size: 0.875rem;
+
+        &:hover {
+            color: $text-white;
+        }
+    }
+}
+
+.featured-work__links {
     font-size: 0.9rem;
 }
 
-.profile-card__list {
-    margin: 0;
-    font-family: $font-mono;
+.home-more {
+    margin-bottom: 0;
+}
 
-    li {
-        padding: 0.3rem 0;
-        border-bottom: 1px dashed $border;
+.home-profile-entry {
+    gap: 0.5rem 2rem;
+
+    @media (min-width: 44rem) {
+        grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
     }
+}
 
-    a {
+.home-focus {
+    display: grid;
+    gap: 1rem;
+
+    dt {
         color: $text-white;
-
-        @include tech-link-hover;
+        margin-bottom: 0.35rem;
     }
-}
 
-.home-profile__subheading {
-    margin: 2.5rem 0 1rem;
-    font-family: $font-mono;
-    font-size: 1.1rem;
-}
+    dd {
+        margin: 0;
+    }
 
-// --- Focus ---
-.focus-grid {
-    @media (min-width: $home-tablet) {
+    @media (min-width: 44rem) {
         grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 }
 
-.focus-column {
-    h4 {
-        margin: 0 0 0.75rem;
-        color: $accent;
-        font-family: $font-mono;
-        font-size: 1rem;
-    }
+.home-footer {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem 2rem;
 
-    .related {
-        margin: 0;
+    p {
+        margin: 0.5rem 0 0;
     }
 }
 
-// --- Under the hood ---
+// Build diagram
+$home-diagram-wide: 42rem;
+
+.site-architecture__diagram {
+    margin-top: 1.25rem;
+}
+
 .site-architecture__svg {
     display: block;
     width: 100%;
@@ -419,7 +223,7 @@ body.home {
     display: none;
     max-width: 760px;
 
-    @media (min-width: $home-tablet) {
+    @media (min-width: $home-diagram-wide) {
         display: block;
     }
 }
@@ -427,7 +231,7 @@ body.home {
 .site-architecture__svg--tall {
     max-width: 380px;
 
-    @media (min-width: $home-tablet) {
+    @media (min-width: $home-diagram-wide) {
         display: none;
     }
 }
@@ -446,30 +250,6 @@ body.home {
 
 .site-architecture__arrowhead {
     fill: $text-dim;
-}
-
-// Dashes travelling along the main edges show the direction of the build. The overlay is a <use>
-// clone, so it styles the cloned paths only through inherited properties.
-.site-architecture__flow {
-    fill: none;
-    stroke: $tokyo-cyan;
-    stroke-width: 1.5;
-    stroke-dasharray: 4 12;
-    marker-end: none;
-    animation: site-architecture-flow 1s linear infinite;
-}
-
-// The offset moves by one dash period so the loop is seamless.
-@keyframes site-architecture-flow {
-    to {
-        stroke-dashoffset: -16;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .site-architecture__flow {
-        display: none;
-    }
 }
 
 // A halo in the page colour breaks the line under each label, so the text reads as sitting on the arrow.
@@ -527,38 +307,4 @@ a.site-architecture__node:hover rect,
 
 .site-architecture__node--target rect {
     stroke: $accent;
-}
-
-.site-architecture__note {
-    max-width: 44rem;
-    margin: 1.25rem 0 0.5rem;
-
-    // Sources are green like their diagram boxes; every other file or ref takes the link colour.
-    code {
-        color: $accent;
-    }
-
-    .site-architecture__source code {
-        color: $tokyo-green;
-    }
-}
-
-// --- Contact ---
-.home-contact {
-    margin-top: 5rem;
-    padding: 2rem 0 1rem;
-    border-top: 1px solid $accent;
-
-    h2 {
-        margin: 0;
-        font-family: $font-mono;
-    }
-
-    p {
-        margin: 0.75rem 0 0;
-    }
-}
-
-.home-contact .contact-info {
-    margin-top: 0.75rem;
 }

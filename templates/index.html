@@ -1,7 +1,6 @@
 {% extends "base.html" %}
-{% import "macros/home.html" as home_links %}
 {% import "macros/links.html" as links %}
-{# Included templates cannot import macros themselves, so the home/ partials use the import above #}
+{% import "macros/home.html" as home_links %}
 
 {% block body_class %}home{% endblock body_class %}
 
@@ -15,9 +14,25 @@
 {% block content %}
 {% set resume = load_data(path="resume/content.yml") %}
 
-{% include "home/hero.html" %}
-{% include "home/profile.html" %}
+<section class="home-intro" aria-labelledby="home-name">
+    <h1 id="home-name">{{ resume.personal.name }}</h1>
+    <p class="home-headline">{{ resume.personal.keywords | join(sep=" & ") }}</p>
+    <div class="home-bio">{{ section.content | safe }}</div>
+    {% include "partials/contact_info.html" %}
+</section>
+
 {% include "home/featured_work.html" %}
+{% include "home/profile.html" %}
 {% include "home/under_the_hood.html" %}
-{% include "home/contact.html" %}
 {% endblock content %}
+
+{% block footer %}
+<footer id="contact" class="home-footer" aria-labelledby="contact-heading">
+    {% set resume = load_data(path="resume/content.yml") %}
+    <div>
+        <h2 id="contact-heading">Interested in working together?</h2>
+        <p>{{ section.extra.contact_intro }}</p>
+    </div>
+    {% include "partials/contact_info.html" %}
+</footer>
+{% endblock footer %}

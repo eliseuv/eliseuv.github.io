@@ -1,55 +1,39 @@
 {% set topics = [] %}
-{% for group in resume.skills %}{% for category, items in group %}{% if category == "Topics" %}{% set_global topics = items %}{% endif %}{% endfor %}{% endfor %}
-{% set current_jobs = [] %}
-{% for entry in resume.experience %}{% if entry.date is ending_with("Present") %}{% set_global current_jobs = current_jobs | concat(with=entry) %}{% endif %}{% endfor %}
+{% for group in resume.skills %}
+{% if group.Topics %}{% set_global topics = group.Topics %}{% endif %}
+{% endfor %}
 {% set formation = resume.experience | filter(attribute="id", value="phd") | first %}
-{% set simulations_section = get_section(path="simulations/_index.md") %}
-{% set projects = [
-    get_page(path="simulations/spectral_criticality.md"),
-    get_page(path="simulations/chiarella.md"),
-    get_page(path="simulations/tsp_annealing.md"),
-] %}
-<section class="home-section home-profile" aria-labelledby="profile-heading">
-    <header class="home-section__header">
-        <h2 id="profile-heading">From computational research to production systems</h2>
-    </header>
 
-    {# Each card reads top to bottom: title (linking to the resume entry, or the simulations) with name, then the entry's lead point #}
-    <div class="profile-grid">
-        {% for entry in current_jobs | concat(with=formation) %}
-        <article class="profile-card">
-            <header class="profile-card__header">
+<section id="profile" class="home-section" aria-labelledby="profile-heading">
+    <h2 id="profile-heading">From computational research to production systems</h2>
+
+    <div class="home-profile-entries">
+        {% for entry in resume.experience %}
+        {% if entry.date is ending_with("Present") or entry.id == formation.id %}
+        <article class="home-profile-entry">
+            <div>
                 <h3><a href="/resume/#entry-{{ entry.id }}">{{ entry.role }}</a></h3>
-                <p class="profile-card__name">{{ entry.name }}</p>
-            </header>
-            <p class="profile-card__description">{{ entry.points | first }}</p>
+                <p class="home-section-note">{{ entry.name }}</p>
+            </div>
+            <p>{{ entry.points | first }}</p>
         </article>
+        {% endif %}
         {% endfor %}
-
-        <article class="profile-card">
-            <header class="profile-card__header">
-                <h3><a href="{{ simulations_section.path | safe }}">Projects</a></h3>
-                <p class="profile-card__name">Interactive simulations</p>
-            </header>
-            <ul class="profile-card__list">
-                {% for project in projects %}
-                <li><a href="{{ project.path | safe }}">{{ project.title }}</a></li>
-                {% endfor %}
-            </ul>
-        </article>
     </div>
 
-    <h3 class="home-profile__subheading">Engineering Focus</h3>
-    <div class="focus-grid">
+    <p><a href="#work">Projects and interactive simulations →</a></p>
+
+    <h3 id="focus">Engineering Focus</h3>
+    <dl class="home-focus">
         {% for focus in resume.focus %}
-        <div class="focus-column">
-            <h4>{{ focus.area }}</h4>
-            <div class="related">
+        <div>
+            <dt>{{ focus.area }}</dt>
+            <dd class="home-skill-links">
                 {% for name in focus.items %}
                 {% if name in topics %}{{ links::topic_chip(name=name, resume=resume) }}{% else %}{{ links::skill_chip(name=name, resume=resume) }}{% endif %}
                 {% endfor %}
-            </div>
+            </dd>
         </div>
         {% endfor %}
-    </div>
+    </dl>
 </section>

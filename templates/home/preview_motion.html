@@ -1,0 +1,31 @@
+    {# The still is the last frame of the animation. The animation is only fetched once a card is
+    hovered or focused, and swapped in after it loads so the card never shows a partial frame. #}
+    <script>
+        if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            for (const card of document.querySelectorAll(".featured-work")) {
+                const image = card.querySelector("img[data-animated-src]");
+                if (!image) continue;
+                const still = image.src;
+                let active = false;
+                let animation = null;
+                const start = () => {
+                    active = true;
+                    if (!animation) {
+                        animation = new Image();
+                        animation.addEventListener("load", () => { if (active) image.src = animation.src; });
+                        animation.src = image.dataset.animatedSrc;
+                    } else if (animation.complete) {
+                        image.src = animation.src;
+                    }
+                };
+                const stop = () => {
+                    active = false;
+                    image.src = still;
+                };
+                card.addEventListener("pointerenter", start);
+                card.addEventListener("pointerleave", stop);
+                card.addEventListener("focusin", start);
+                card.addEventListener("focusout", (event) => { if (!card.contains(event.relatedTarget)) stop(); });
+            }
+        }
+    </script>
