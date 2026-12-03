@@ -18,8 +18,15 @@
     <h1 id="home-name">{{ resume.personal.name }}</h1>
     <p class="home-headline">{{ resume.personal.keywords | join(sep=" & ") }}</p>
     <div class="home-bio">{{ section.content | safe }}</div>
-    {% set email_placement = "below" %}
-    {% include "partials/contact_info.html" %}
+    <div class="home-intro__actions">
+        {% set email_placement = "below" %}
+        {% include "partials/contact_info.html" %}
+        {% set resume_section = get_section(path="resume/_index.md") %}
+        <a class="home-resume-link" href="{{ resume_section.path }}">
+            <span class="icon-link" aria-hidden="true">{% include "icons/paper.html" %}</span>
+            {{ resume_section.title }} <span aria-hidden="true">→</span>
+        </a>
+    </div>
 </section>
 
 {% include "home/featured_work.html" %}

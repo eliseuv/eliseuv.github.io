@@ -8,7 +8,7 @@ personal:
   researchgate: Eliseu-Venites-Filho-3
   lattes: "8864397229519243"
   website: eliseuv.dev
-  keywords: ["Software Engineer", "Computational Scientist"]
+  keywords: ["Computational Scientist", "Software Engineer"]
 
 skills:
   - Languages:
@@ -36,7 +36,14 @@ skills:
       - Databases: ["SQLite", "PostgreSQL", "DuckDB"]
       - Docker: []
       - Nix: []
-  - Topics: ["Concurrency", "Networks", "Optimization", "Time-series analysis", "CI/CD"]
+  - Topics:
+      [
+        "Concurrency",
+        "Networks",
+        "Optimization",
+        "Time-series analysis",
+        "CI/CD",
+      ]
 
 # Cross-links: experience and education `id`s are the targets of `context` fields
 # (in projects, publications and simulation `[extra.links]`), projects are keyed by
